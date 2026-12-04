@@ -1,0 +1,12 @@
+# Inference-only dependencies from LIBERO revision 8f1084e3132a39270c3a13ebe37270a43ece2a01.
+# MuJoCo/robosuite match FAR's existing libero extra. FAR's model dependencies
+# remain defined in pyproject.toml; do not install LIBERO's training requirements.
+mujoco==3.3.2
+robosuite==1.4.0
+bddl==1.0.1
+gym==0.25.2
+cloudpickle==2.1.0
+easydict==1.9
+matplotlib==3.5.3
+opencv-python==4.6.0.66
+future==0.18.2

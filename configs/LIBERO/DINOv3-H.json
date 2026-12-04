@@ -1,0 +1,25 @@
+{
+  "benchmark": "LIBERO",
+  "backbone": "DINOv3-H",
+  "encoder": "dinov3_h",
+  "checkpoint": "ckpts/LIBERO/DINOv3-H.pt",
+  "encoder_path": "assets/encoders/DINOv3-H",
+  "maps_directory": "assets/fixed_maps/dinov3_h",
+  "statistics": "assets/LIBERO/statistics.json",
+  "tasks": "assets/LIBERO/tasks.json",
+  "replan_steps": 10,
+  "model": {
+    "width": 1280,
+    "mlp_dim": 5120,
+    "depth": 12,
+    "heads": 20,
+    "head_dim": 64,
+    "feature_layers": 32,
+    "final_layer_weight": 0.7,
+    "grid_size": 16,
+    "horizon": 10,
+    "action_dim": 7,
+    "num_tasks": 40,
+    "dropout": 0.05
+  }
+}

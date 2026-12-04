@@ -1,0 +1,40 @@
+# Copyright © 2026 Adobe Inc. and its licensors. All rights reserved.
+#
+# This file constitutes Licensed Materials under the Adobe Research License.
+# Use is limited to noncommercial research purposes.
+# See the LICENSE file at the project root for the complete license terms and disclaimer.
+#
+# Define FAR package metadata and environment dependencies.
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "far-policy"
+version = "0.1.0"
+description = "Frozen visual features to action chunks"
+requires-python = ">=3.10"
+dependencies = [
+    "torch==2.7.1",
+    "torchvision==0.22.1",
+    "transformers==4.57.6",
+    "huggingface-hub>=0.34,<1",
+    "diffusers==0.37.0",
+    "numpy>=1.26,<2",
+    "safetensors>=0.5",
+    "einops==0.8.1",
+    "Pillow>=11",
+    "PyYAML>=6",
+]
+
+[project.optional-dependencies]
+libero = ["mujoco==3.3.2", "robosuite==1.4.0"]
+video = ["imageio-ffmpeg==0.6.0"]
+
+[tool.setuptools.packages.find]
+include = ["far*"]
+
+[tool.setuptools.package-data]
+"far.encoders._native" = ["*.json"]
+"far.benchmarks.compat" = ["*.json"]

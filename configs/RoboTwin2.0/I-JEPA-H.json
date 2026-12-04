@@ -1,0 +1,25 @@
+{
+  "benchmark": "RoboTwin2.0",
+  "backbone": "I-JEPA-H",
+  "encoder": "ijepa_h_control",
+  "checkpoint": "ckpts/RoboTwin2.0/I-JEPA-H.pt",
+  "encoder_path": "assets/encoders/I-JEPA-H",
+  "maps_directory": "assets/fixed_maps/ijepa_h",
+  "statistics": "assets/RoboTwin2.0/statistics.json",
+  "tasks": "assets/RoboTwin2.0/tasks.json",
+  "replan_steps": 24,
+  "model": {
+    "width": 1280,
+    "mlp_dim": 5120,
+    "depth": 12,
+    "heads": 20,
+    "head_dim": 64,
+    "feature_layers": 32,
+    "final_layer_weight": 0.7,
+    "grid_size": 16,
+    "horizon": 32,
+    "action_dim": 14,
+    "num_tasks": 50,
+    "dropout": 0.0
+  }
+}

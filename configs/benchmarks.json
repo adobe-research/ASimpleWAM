@@ -1,0 +1,29 @@
+{
+  "LIBERO": {
+    "repository": "https://github.com/Lifelong-Robot-Learning/LIBERO",
+    "commit": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+    "runtime_source": "Local source snapshot of this upstream revision.",
+    "provenance": {
+      "record": "SOURCE_ORIGIN.json / SOURCE_READY.json in the archived evaluation runtime",
+      "origin_identity": "96c951da75a442a41cf155a2311510ecde1821bedf42b3111a1554091b8b4df8"
+    }
+  },
+  "RoboTwin2.0": {
+    "repository": "https://github.com/RoboTwin-Platform/RoboTwin",
+    "commit": "bf44be51cf5717a5595ce59447f2cf5263d2aa95",
+    "runtime_source": "FastWAM-vendored adaptation of this upstream benchmark.",
+    "adaptation": {
+      "repository": "https://github.com/yuantianyuan01/FastWAM",
+      "commit": "4833a9899ae8e9da97c37ac295414feabdcaaf6c"
+    },
+    "provenance": {
+      "record": "SOURCE_ORIGIN.json / SOURCE_READY.json in the archived evaluation runtime",
+      "origin_identity": "8957f2b3a28cbcd3e5731bfcceb38a0000d02c518a9ce84355aaa97445de2155",
+      "far_source_match": [
+        "envs/_base_task.py",
+        "envs/put_bottles_dustbin.py",
+        "envs/utils/action.py"
+      ]
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "benchmark": "LIBERO",
+  "backbone": "Wan2.2I2V",
+  "encoder": "wan2_2_5b_i2v_vae",
+  "checkpoint": "ckpts/LIBERO/Wan2.2I2V.pt",
+  "encoder_path": "assets/encoders/Wan2.2I2V",
+  "maps_directory": "assets/fixed_maps/wan2_2_5b_i2v_vae",
+  "statistics": "assets/LIBERO/statistics.json",
+  "tasks": "assets/LIBERO/tasks.json",
+  "replan_steps": 10,
+  "model": {
+    "width": 1280,
+    "mlp_dim": 5120,
+    "depth": 12,
+    "heads": 20,
+    "head_dim": 64,
+    "feature_layers": 32,
+    "final_layer_weight": 0.7,
+    "grid_size": 16,
+    "horizon": 16,
+    "action_dim": 7,
+    "num_tasks": 40,
+    "dropout": 0.1
+  },
+  "single_frame_conv2d": true
+}

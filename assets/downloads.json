@@ -1,0 +1,396 @@
+{
+  "I-JEPA-H": [
+    {
+      "path": "encoders/I-JEPA-H/config.json",
+      "bytes": 497,
+      "sha256": "4ea10a6c56020bfcdaff768056a3d5763b991c81da9556a79ef1ad0a06d61846",
+      "public_source": {
+        "repo_id": "facebook/ijepa_vith14_22k",
+        "revision": "ba3c4513ca2b0f0c010f80ae2265b3dbe1083039",
+        "filename": "config.json"
+      }
+    },
+    {
+      "path": "encoders/I-JEPA-H/model.safetensors",
+      "bytes": 2523108984,
+      "sha256": "a4f270231ec442c39788b175a982d7fae0b0ede990271604ec0e8ef6989ff478",
+      "public_source": {
+        "repo_id": "facebook/ijepa_vith14_22k",
+        "revision": "ba3c4513ca2b0f0c010f80ae2265b3dbe1083039",
+        "filename": "model.safetensors"
+      }
+    },
+    {
+      "path": "encoders/I-JEPA-H/preprocessor_config.json",
+      "bytes": 325,
+      "sha256": "a34861a24e781942424ad790b82bc99348404a2e64ea882de88c40905851698d",
+      "public_source": {
+        "repo_id": "facebook/ijepa_vith14_22k",
+        "revision": "ba3c4513ca2b0f0c010f80ae2265b3dbe1083039",
+        "filename": "preprocessor_config.json"
+      }
+    }
+  ],
+  "V-JEPA2-H": [
+    {
+      "path": "encoders/V-JEPA2-H/config.json",
+      "bytes": 785,
+      "sha256": "8009232ce1da31a4aa0788fe018da56bff719eee11c8ec61989060b8e787b7f4",
+      "public_source": {
+        "repo_id": "facebook/vjepa2-vith-fpc64-256",
+        "revision": "b5eac8703e3efdc1547fbb6ddfbeb133dc0bdee5",
+        "filename": "config.json"
+      }
+    },
+    {
+      "path": "encoders/V-JEPA2-H/model.safetensors",
+      "bytes": 2615800136,
+      "sha256": "ad0d49df6565ffeb7f837023ee149e27362d24c06332fa4a504e169d86b16eb0",
+      "public_source": {
+        "repo_id": "facebook/vjepa2-vith-fpc64-256",
+        "revision": "b5eac8703e3efdc1547fbb6ddfbeb133dc0bdee5",
+        "filename": "model.safetensors"
+      }
+    },
+    {
+      "path": "encoders/V-JEPA2-H/video_preprocessor_config.json",
+      "bytes": 1298,
+      "sha256": "d2fab4418fc0390b62c4cd72ade56908a7929f80c62288adbe10dd8d23421227",
+      "public_source": {
+        "repo_id": "facebook/vjepa2-vith-fpc64-256",
+        "revision": "b5eac8703e3efdc1547fbb6ddfbeb133dc0bdee5",
+        "filename": "video_preprocessor_config.json"
+      }
+    }
+  ],
+  "DINOv3-H": [
+    {
+      "path": "encoders/DINOv3-H/config.json",
+      "bytes": 744,
+      "sha256": "35770e98e425c9383534bcbfa7f3b7a3cb1d943f6d26a37d7d19fea0735eab57",
+      "public_source": {
+        "repo_id": "facebook/dinov3-vith16plus-pretrain-lvd1689m",
+        "revision": "c807c9eeea853df70aec4069e6f56b28ddc82acc",
+        "filename": "config.json",
+        "requires_access": true
+      }
+    },
+    {
+      "path": "encoders/DINOv3-H/model.safetensors",
+      "bytes": 3362432800,
+      "sha256": "3e1d4d18b9bfa9f28fad8e9de6a783f1313532d3460efa4cd0b12521d81d1a4d",
+      "public_source": {
+        "repo_id": "facebook/dinov3-vith16plus-pretrain-lvd1689m",
+        "revision": "c807c9eeea853df70aec4069e6f56b28ddc82acc",
+        "filename": "model.safetensors",
+        "requires_access": true
+      }
+    },
+    {
+      "path": "encoders/DINOv3-H/preprocessor_config.json",
+      "bytes": 585,
+      "sha256": "960c41d1f3a7778b936365769a2d90550b318a6c0a53a0296957adacfe5e0dd7",
+      "public_source": {
+        "repo_id": "facebook/dinov3-vith16plus-pretrain-lvd1689m",
+        "revision": "c807c9eeea853df70aec4069e6f56b28ddc82acc",
+        "filename": "preprocessor_config.json",
+        "requires_access": true
+      }
+    }
+  ],
+  "DINOv3-7B": [
+    {
+      "path": "encoders/DINOv3-7B/config.json",
+      "bytes": 746,
+      "git_blob_sha1": "9a38e182560e2c1dfae01a5fe4c792d7d625780f",
+      "public_source": {
+        "repo_id": "facebook/dinov3-vit7b16-pretrain-lvd1689m",
+        "revision": "b80367753773648a6793235ab9c65cdbb029506f",
+        "filename": "config.json",
+        "requires_access": true
+      }
+    },
+    {
+      "path": "encoders/DINOv3-7B/model-00001-of-00006.safetensors",
+      "bytes": 4980241600,
+      "sha256": "7132627f25459ee8797cb2965d3427706a87119ccfcdfef1bd7977dd7580821f",
+      "public_source": {
+        "repo_id": "facebook/dinov3-vit7b16-pretrain-lvd1689m",
+        "revision": "b80367753773648a6793235ab9c65cdbb029506f",
+        "filename": "model-00001-of-00006.safetensors",
+        "requires_access": true
+      }
+    },
+    {
+      "path": "encoders/DINOv3-7B/model-00002-of-00006.safetensors",
+      "bytes": 4967510232,
+      "sha256": "a7b17660c408adf235c318328010ecded0ee24181b97b806c1e45b42efc5ff4b",
+      "public_source": {
+        "repo_id": "facebook/dinov3-vit7b16-pretrain-lvd1689m",
+        "revision": "b80367753773648a6793235ab9c65cdbb029506f",
+        "filename": "model-00002-of-00006.safetensors",
+        "requires_access": true
+      }
+    },
+    {
+      "path": "encoders/DINOv3-7B/model-00003-of-00006.safetensors",
+      "bytes": 4967510568,
+      "sha256": "b5937a7a7051239798a6984d07e2d68fb1f8f93d0947c63be9ffe1bbbbe8dab7",
+      "public_source": {
+        "repo_id": "facebook/dinov3-vit7b16-pretrain-lvd1689m",
+        "revision": "b80367753773648a6793235ab9c65cdbb029506f",
+        "filename": "model-00003-of-00006.safetensors",
+        "requires_access": true
+      }
+    },
+    {
+      "path": "encoders/DINOv3-7B/model-00004-of-00006.safetensors",
+      "bytes": 4967543448,
+      "sha256": "569c817cc4424410c1d49df48e053ba4206eb7a1bd2c53381b7f7dfb32c4d57e",
+      "public_source": {
+        "repo_id": "facebook/dinov3-vit7b16-pretrain-lvd1689m",
+        "revision": "b80367753773648a6793235ab9c65cdbb029506f",
+        "filename": "model-00004-of-00006.safetensors",
+        "requires_access": true
+      }
+    },
+    {
+      "path": "encoders/DINOv3-7B/model-00005-of-00006.safetensors",
+      "bytes": 4967543320,
+      "sha256": "51ab5686ebe67cb48b738caee366d6a0bd0fb19b3f0d37dc37b8e82bf34c0e66",
+      "public_source": {
+        "repo_id": "facebook/dinov3-vit7b16-pretrain-lvd1689m",
+        "revision": "b80367753773648a6793235ab9c65cdbb029506f",
+        "filename": "model-00005-of-00006.safetensors",
+        "requires_access": true
+      }
+    },
+    {
+      "path": "encoders/DINOv3-7B/model-00006-of-00006.safetensors",
+      "bytes": 2013860920,
+      "sha256": "d3f77e2cbd0f9a349eeaf2559213f2495e43e4229a02a33f083f48ab5539ecbb",
+      "public_source": {
+        "repo_id": "facebook/dinov3-vit7b16-pretrain-lvd1689m",
+        "revision": "b80367753773648a6793235ab9c65cdbb029506f",
+        "filename": "model-00006-of-00006.safetensors",
+        "requires_access": true
+      }
+    },
+    {
+      "path": "encoders/DINOv3-7B/model.safetensors.index.json",
+      "bytes": 48723,
+      "git_blob_sha1": "f22ddc04529dcd0d08fcab788c06f09d69ed2600",
+      "public_source": {
+        "repo_id": "facebook/dinov3-vit7b16-pretrain-lvd1689m",
+        "revision": "b80367753773648a6793235ab9c65cdbb029506f",
+        "filename": "model.safetensors.index.json",
+        "requires_access": true
+      }
+    }
+  ],
+  "Wan2.2I2V": [
+    {
+      "path": "encoders/Wan2.2I2V/config.json",
+      "bytes": 251,
+      "sha256": "d1fea36899d00c2501b836c13ad65af56e2f9529ba622e50886d3f5c3e6c02bc",
+      "public_source": {
+        "repo_id": "Wan-AI/Wan2.2-TI2V-5B",
+        "revision": "921dbaf3f1674a56f47e83fb80a34bac8a8f203e",
+        "filename": "config.json"
+      }
+    },
+    {
+      "path": "encoders/Wan2.2I2V/encoder.safetensors",
+      "bytes": 598558544,
+      "sha256": "b11853467a57016cfed02bc2342cc23492c3cf317d2b0413f14fc1aa02bb3643",
+      "derived_source": {
+        "repo_id": "Wan-AI/Wan2.2-TI2V-5B",
+        "revision": "921dbaf3f1674a56f47e83fb80a34bac8a8f203e",
+        "filename": "Wan2.2_VAE.pth",
+        "source_sha256": "20eb789667fa5e60e7516bf509512f6cb61f01b0aa0695eadaea930c13892b36",
+        "prefixes": [
+          "encoder.",
+          "conv1."
+        ]
+      }
+    }
+  ],
+  "MiniMaxH3FL2VA": [
+    {
+      "path": "encoders/MiniMaxH3FL2VA/FL2VA/video_vae/config.json",
+      "bytes": 1807,
+      "sha256": "3edd2cdd1ebc823c868be55ef917e1b3b8a398fde4d3150dae44a3bf05d9f627",
+      "public_source": {
+        "repo_id": "MiniMaxAI/MiniMax-H3",
+        "revision": "12253298adb81e36757eabebb81d2ba1c0cc70cc",
+        "filename": "FL2VA/video_vae/config.json"
+      }
+    },
+    {
+      "path": "encoders/MiniMaxH3FL2VA/FL2VA/video_vae/source/config.json",
+      "bytes": 1164,
+      "sha256": "66c68f541e6578ce613ce7a0fc985eb59097038829e49f7535e6d08e6d95ab12",
+      "public_source": {
+        "repo_id": "MiniMaxAI/MiniMax-H3",
+        "revision": "12253298adb81e36757eabebb81d2ba1c0cc70cc",
+        "filename": "FL2VA/video_vae/source/config.json"
+      }
+    },
+    {
+      "path": "encoders/MiniMaxH3FL2VA/FL2VA/video_vae/source/encoder.safetensors",
+      "bytes": 721363960,
+      "sha256": "4889ba1bdbc688c6ceda05528bd33d94b6d63b95b25c461556a769442f63c886",
+      "derived_source": {
+        "repo_id": "MiniMaxAI/MiniMax-H3",
+        "revision": "12253298adb81e36757eabebb81d2ba1c0cc70cc",
+        "filename": "FL2VA/video_vae/source/model.safetensors",
+        "source_sha256": "5f0c2e161d895a9fee7645ca32d4a7e3a22b90cacfcbeba62ec999cdbbefe0d3",
+        "format": "safetensors",
+        "prefixes": [
+          "encoder.",
+          "quant_conv."
+        ]
+      }
+    }
+  ],
+  "FLUX2Klein": [
+    {
+      "path": "encoders/FLUX2Klein/vae/config.json",
+      "bytes": 821,
+      "sha256": "0d6dfb69ae95a5e2ac9836284bbb63d8b38ce67b25ba2dff380752b2a10ab948",
+      "public_source": {
+        "repo_id": "black-forest-labs/FLUX.2-klein-base-4B",
+        "revision": "a3b4f4849157f664bdbc776fd7453c2783562f4d",
+        "filename": "vae/config.json"
+      }
+    },
+    {
+      "path": "encoders/FLUX2Klein/vae/encoder.safetensors",
+      "bytes": 137716672,
+      "sha256": "c643e08ca9a7c6bcbd4c91ebd5964a0d64f6087e80ecb1c8283c0a6407ca68cb",
+      "derived_source": {
+        "repo_id": "black-forest-labs/FLUX.2-klein-base-4B",
+        "revision": "a3b4f4849157f664bdbc776fd7453c2783562f4d",
+        "filename": "vae/diffusion_pytorch_model.safetensors",
+        "source_sha256": "ca70d2202afe6415bdbcb8793ba8cd99fd159cfe6192381504d6c4d3036e0f04",
+        "format": "safetensors",
+        "prefixes": [
+          "encoder.",
+          "bn.",
+          "quant_conv."
+        ],
+        "cast_float32": true
+      }
+    }
+  ],
+  "fixed_maps": [
+    {
+      "path": "fixed_maps/channels_1024_to_1280.safetensors",
+      "bytes": 5242968,
+      "sha256": "025d645dab2dea79d0e8e449e9ecaac3a691b7c3f0ba6a1903bb97091aaa856c",
+      "generated_map": {
+        "channels": 1024,
+        "seed": 10043050,
+        "correction": {
+          "row": 327,
+          "column": 1165,
+          "float32_bits": "bd373b0a"
+        }
+      }
+    },
+    {
+      "path": "fixed_maps/channels_128_to_1280.safetensors",
+      "bytes": 655448,
+      "sha256": "69644ceb46af9f834e76809b1b7ec9275a9265dae442a0159ebe809b649f3056",
+      "generated_map": {
+        "channels": 128,
+        "seed": 10042154,
+        "correction": null
+      }
+    },
+    {
+      "path": "fixed_maps/channels_160_to_1280.safetensors",
+      "bytes": 819288,
+      "sha256": "ccf9034bc10c51fdc0a5b6555b0a76817a99e60aa1261edded9253450ae27b0e",
+      "generated_map": {
+        "channels": 160,
+        "seed": 10042186,
+        "correction": null
+      }
+    },
+    {
+      "path": "fixed_maps/channels_24_to_1280.safetensors",
+      "bytes": 122968,
+      "sha256": "87f488c057ab8e508ac43c7919fc33486430b691afe440144733fe63c89f1bee",
+      "generated_map": {
+        "channels": 24,
+        "seed": 10042050,
+        "correction": null
+      }
+    },
+    {
+      "path": "fixed_maps/channels_256_to_1280.safetensors",
+      "bytes": 1310808,
+      "sha256": "c27704af1ca65472783e9dbb2cec288f0c4dbc51e1fdc90449eac769f365641e",
+      "generated_map": {
+        "channels": 256,
+        "seed": 10042282,
+        "correction": null
+      }
+    },
+    {
+      "path": "fixed_maps/channels_320_to_1280.safetensors",
+      "bytes": 1638488,
+      "sha256": "dced9510f42c0c1da94ca5f5a582536479c60a9dfdd013ab822bb4dde6f1562e",
+      "generated_map": {
+        "channels": 320,
+        "seed": 10042346,
+        "correction": null
+      }
+    },
+    {
+      "path": "fixed_maps/channels_4096_to_1280.safetensors",
+      "bytes": 20971608,
+      "sha256": "7c547f61209f2a362e7a8caaf79e60fddaa67d77ffcb2b07d227b406cf20fb8d",
+      "generated_map": {
+        "channels": 4096,
+        "seed": 10046122,
+        "correction": {
+          "row": 828,
+          "column": 1021,
+          "float32_bits": "38d1f8ef"
+        }
+      }
+    },
+    {
+      "path": "fixed_maps/channels_48_to_1280.safetensors",
+      "bytes": 245848,
+      "sha256": "dcb0be15bfc59340889273354ad07c99a1c1a8c94b0ecb63d9cb4097e6fa82e1",
+      "generated_map": {
+        "channels": 48,
+        "seed": 10042074,
+        "correction": null
+      }
+    },
+    {
+      "path": "fixed_maps/channels_512_to_1280.safetensors",
+      "bytes": 2621528,
+      "sha256": "476bc3568e67f612f70885785444ebcf8feff43d7e5f849278d991a3454e8320",
+      "generated_map": {
+        "channels": 512,
+        "seed": 10042538,
+        "correction": null
+      }
+    },
+    {
+      "path": "fixed_maps/channels_640_to_1280.safetensors",
+      "bytes": 3276888,
+      "sha256": "f7f983eea69f6c45771cd28e3bd90d4a01d9ffce12dca952a51d0f7daae0863e",
+      "generated_map": {
+        "channels": 640,
+        "seed": 10042666,
+        "correction": null
+      }
+    }
+  ]
+}
