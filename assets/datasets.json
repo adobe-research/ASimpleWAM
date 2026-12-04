@@ -1,0 +1,20 @@
+{
+  "LIBERO": {
+    "repo_id": "yifengzhu-hf/LIBERO-datasets",
+    "download_bytes": 33784856577,
+    "allow_patterns": [
+      "libero_spatial/*.hdf5",
+      "libero_object/*.hdf5",
+      "libero_goal/*.hdf5",
+      "libero_10/*.hdf5"
+    ]
+  },
+  "RoboTwin2.0": {
+    "repo_id": "TianxingChen/RoboTwin2.0",
+    "download_bytes": 414977048251,
+    "archives": [
+      "aloha-agilex_clean_50.zip",
+      "aloha-agilex_randomized_500.zip"
+    ]
+  }
+}

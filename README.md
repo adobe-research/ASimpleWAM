@@ -46,14 +46,13 @@
 2. Install FAR
 
    ```bash
-   python -m pip install -e ".[video]"
+   python -m pip install -e ".[video,train]"
    ```
 
 3. Set up simulators
 
-   Install simulators and assets following [FastWAM](https://github.com/yuantianyuan01/FastWAM#inference-with-released-checkpoints), in FAR's Python environment. Retain [FAR's dependency versions](pyproject.toml) and inference/evaluation configs.
-
-   Set simulator paths, then run the remaining commands from the FAR repository root.
+- Install simulators and assets following [FastWAM](https://github.com/yuantianyuan01/FastWAM#inference-with-released-checkpoints), in FAR's Python environment. Retain [FAR's dependency versions](pyproject.toml) and inference/evaluation configs.
+- Set simulator paths, then run the remaining commands from the FAR repository root.
 
    ```bash
    export LIBERO_ROOT=/path/to/LIBERO
@@ -66,7 +65,7 @@
 
    ```bash
    hf auth login
-   python download_assets.py
+   python scripts/download_assets.py
    ```
 
 ## Inference
@@ -147,7 +146,31 @@ python infer.py --benchmark RoboTwin2.0 --backbone DINOv3-H \
 
 ## Training
 
-**Training code will be released. Thanks for your interest and please stay tuned!**
+Train the action model from frozen visual features and only an $L_1$ loss.
+
+1. Download and prepare training data
+
+   ```bash
+   python scripts/prepare_data.py --benchmark LIBERO
+   python scripts/prepare_data.py --benchmark RoboTwin2.0
+   ```
+
+- Downloads native data under `data/raw/` and prepares in `data/libero` and `data/robotwin`.
+- Download sizes: LIBERO ~34 GB, RoboTwin 2.0 ~415 GB (clean + randomized).
+
+2. Train LIBERO (1x8 GPUs)
+
+   ```bash
+   bash scripts/train.sh LIBERO
+   ```
+
+3. Train RoboTwin 2.0 (8x8 GPUs)
+
+   Run on each node with `NODE_RANK=0-7` and `MASTER_ADDR` set to node 0's IP.
+
+   ```bash
+   bash scripts/train.sh RoboTwin2.0
+   ```
 
 ## BibTeX
 

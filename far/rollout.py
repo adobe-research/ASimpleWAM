@@ -19,7 +19,7 @@ import torch
 from far.benchmarks import load_benchmark
 from far.config import ROOT
 from far.policy import Policy
-from far.utils import digest, sha256_file, write_json
+from far.utils import write_json
 from far.video import EpisodeVideo, resolve_ffmpeg
 
 
@@ -61,7 +61,7 @@ def select_case(benchmark, task, episode=0, domain=None, root=ROOT):
 
 def run_case(args):
     """Reuse prepare/run from evaluation and passively record existing observations."""
-    case, manifest_path, orders = select_case(args.benchmark, args.task, args.episode, args.domain)
+    case, _, orders = select_case(args.benchmark, args.task, args.episode, args.domain)
     simulator_path = Path(args.simulator).resolve()
     if not simulator_path.is_dir():
         raise ValueError(f"Simulator directory does not exist: {simulator_path}")
@@ -87,13 +87,8 @@ def run_case(args):
         if case["replan_steps"] != policy.replan_steps:
             raise ValueError("The policy's replanning interval differs from the selected case.")
         record = {
-            "format": "far.single_case.v1", "benchmark": args.benchmark, "backbone": args.backbone,
-            "case": case, "case_sha256": digest(case), "full_benchmark": False,
-            "checkpoint_sha256": sha256_file(checkpoint or policy.config["checkpoint"]),
-            "config_sha256": digest(policy.config),
-            "statistics_sha256": sha256_file(policy.config["statistics"]),
-            "tasks_sha256": sha256_file(policy.config["tasks"]),
-            "case_manifest_sha256": sha256_file(manifest_path),
+            "format": "far.single_case.v2", "benchmark": args.benchmark, "backbone": args.backbone,
+            "case": case, "full_benchmark": False,
         }
         simulator = load_benchmark(args.benchmark, simulator_path, output, orders)
         simulator.prepare(case, output / "episode")

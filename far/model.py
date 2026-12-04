@@ -75,7 +75,19 @@ class FAR(nn.Module):
         self.head = ActionHead(model_config)
         self.encoder = encoder.requires_grad_(False).eval()
 
+    def train(self, mode=True):
+        super().train(mode)
+        self.encoder.eval()
+        return self
+
     def forward(self, images, task_id):
         with torch.no_grad(), torch.autocast(images.device.type, enabled=False):
             features = self.encoder(images)
         return self.head(features, task_id)
+
+
+def masked_l1(prediction, target, valid):
+    """Average valid action elements within each example, then average examples."""
+    error = (prediction.float() - target.float()).abs()
+    weights = valid.to(error.dtype).expand_as(error)
+    return ((error * weights).sum((-2, -1)) / weights.sum((-2, -1)).clamp_min(1)).mean()

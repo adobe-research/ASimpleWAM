@@ -18,12 +18,26 @@ BACKBONES = ("I-JEPA-H", "V-JEPA2-H", "DINOv3-H", "DINOv3-7B",
 BENCHMARKS = ("LIBERO", "RoboTwin2.0")
 
 
-def load_config(benchmark, backbone, root=ROOT):
+def load_config(benchmark, backbone, root=ROOT, checkpoint=None):
+    """Resolve local assets, using a custom checkpoint's saved model architecture."""
     root = Path(root).resolve()
     config = json.loads((root / "configs" / benchmark / f"{backbone}.json").read_text())
+    if checkpoint is not None:
+        metadata = Path(checkpoint).resolve().parent / "training_config.json"
+        if metadata.exists():
+            saved = json.loads(metadata.read_text())
+            if saved.get("benchmark") != benchmark or saved.get("backbone") != backbone:
+                raise ValueError("Training checkpoint configuration uses a different benchmark or backbone.")
+            config["model"] = saved["model"]
     for key in ("checkpoint", "encoder_path", "maps_directory", "statistics", "tasks"):
         config[key] = str(root / config[key])
     return config
+
+
+def load_training_config(benchmark):
+    """Read the paper's benchmark-specific training defaults."""
+    config = json.loads((ROOT / "configs/training.json").read_text())
+    return {"epochs": config["epochs"], **config["benchmarks"][benchmark]}
 
 
 def add_policy_arguments(parser):

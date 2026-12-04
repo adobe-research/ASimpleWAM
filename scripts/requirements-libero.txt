@@ -1,4 +1,4 @@
-# Inference-only dependencies from LIBERO revision 8f1084e3132a39270c3a13ebe37270a43ece2a01.
+# LIBERO simulator dependencies; the source version is in configs/benchmarks.json.
 # MuJoCo/robosuite match FAR's existing libero extra. FAR's model dependencies
 # remain defined in pyproject.toml; do not install LIBERO's training requirements.
 mujoco==3.3.2

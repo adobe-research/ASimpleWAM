@@ -19,8 +19,10 @@ import torch.nn.functional as F
 
 def weight_slice(module, temporal_index):
     weight = module.weight
-    key = (weight.data_ptr(), weight.device, weight.dtype, temporal_index)
-    if getattr(module, "_single_frame_slice_key", None) != key:
+    # State-dict loads can mutate weights in place; inference tensors have no version counter.
+    key = None if weight.is_inference() else (
+        weight.data_ptr(), weight._version, weight.device, weight.dtype, temporal_index)
+    if key is None or getattr(module, "_single_frame_slice_key", None) != key:
         module._single_frame_weight_slice = weight[:, :, temporal_index].contiguous()
         module._single_frame_slice_key = key
     return module._single_frame_weight_slice

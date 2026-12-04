@@ -6,7 +6,6 @@
       "sha256": "4ea10a6c56020bfcdaff768056a3d5763b991c81da9556a79ef1ad0a06d61846",
       "public_source": {
         "repo_id": "facebook/ijepa_vith14_22k",
-        "revision": "ba3c4513ca2b0f0c010f80ae2265b3dbe1083039",
         "filename": "config.json"
       }
     },
@@ -16,7 +15,6 @@
       "sha256": "a4f270231ec442c39788b175a982d7fae0b0ede990271604ec0e8ef6989ff478",
       "public_source": {
         "repo_id": "facebook/ijepa_vith14_22k",
-        "revision": "ba3c4513ca2b0f0c010f80ae2265b3dbe1083039",
         "filename": "model.safetensors"
       }
     },
@@ -26,7 +24,6 @@
       "sha256": "a34861a24e781942424ad790b82bc99348404a2e64ea882de88c40905851698d",
       "public_source": {
         "repo_id": "facebook/ijepa_vith14_22k",
-        "revision": "ba3c4513ca2b0f0c010f80ae2265b3dbe1083039",
         "filename": "preprocessor_config.json"
       }
     }
@@ -38,7 +35,6 @@
       "sha256": "8009232ce1da31a4aa0788fe018da56bff719eee11c8ec61989060b8e787b7f4",
       "public_source": {
         "repo_id": "facebook/vjepa2-vith-fpc64-256",
-        "revision": "b5eac8703e3efdc1547fbb6ddfbeb133dc0bdee5",
         "filename": "config.json"
       }
     },
@@ -48,7 +44,6 @@
       "sha256": "ad0d49df6565ffeb7f837023ee149e27362d24c06332fa4a504e169d86b16eb0",
       "public_source": {
         "repo_id": "facebook/vjepa2-vith-fpc64-256",
-        "revision": "b5eac8703e3efdc1547fbb6ddfbeb133dc0bdee5",
         "filename": "model.safetensors"
       }
     },
@@ -58,7 +53,6 @@
       "sha256": "d2fab4418fc0390b62c4cd72ade56908a7929f80c62288adbe10dd8d23421227",
       "public_source": {
         "repo_id": "facebook/vjepa2-vith-fpc64-256",
-        "revision": "b5eac8703e3efdc1547fbb6ddfbeb133dc0bdee5",
         "filename": "video_preprocessor_config.json"
       }
     }
@@ -70,7 +64,6 @@
       "sha256": "35770e98e425c9383534bcbfa7f3b7a3cb1d943f6d26a37d7d19fea0735eab57",
       "public_source": {
         "repo_id": "facebook/dinov3-vith16plus-pretrain-lvd1689m",
-        "revision": "c807c9eeea853df70aec4069e6f56b28ddc82acc",
         "filename": "config.json",
         "requires_access": true
       }
@@ -81,7 +74,6 @@
       "sha256": "3e1d4d18b9bfa9f28fad8e9de6a783f1313532d3460efa4cd0b12521d81d1a4d",
       "public_source": {
         "repo_id": "facebook/dinov3-vith16plus-pretrain-lvd1689m",
-        "revision": "c807c9eeea853df70aec4069e6f56b28ddc82acc",
         "filename": "model.safetensors",
         "requires_access": true
       }
@@ -92,7 +84,6 @@
       "sha256": "960c41d1f3a7778b936365769a2d90550b318a6c0a53a0296957adacfe5e0dd7",
       "public_source": {
         "repo_id": "facebook/dinov3-vith16plus-pretrain-lvd1689m",
-        "revision": "c807c9eeea853df70aec4069e6f56b28ddc82acc",
         "filename": "preprocessor_config.json",
         "requires_access": true
       }
@@ -105,7 +96,6 @@
       "git_blob_sha1": "9a38e182560e2c1dfae01a5fe4c792d7d625780f",
       "public_source": {
         "repo_id": "facebook/dinov3-vit7b16-pretrain-lvd1689m",
-        "revision": "b80367753773648a6793235ab9c65cdbb029506f",
         "filename": "config.json",
         "requires_access": true
       }
@@ -116,7 +106,6 @@
       "sha256": "7132627f25459ee8797cb2965d3427706a87119ccfcdfef1bd7977dd7580821f",
       "public_source": {
         "repo_id": "facebook/dinov3-vit7b16-pretrain-lvd1689m",
-        "revision": "b80367753773648a6793235ab9c65cdbb029506f",
         "filename": "model-00001-of-00006.safetensors",
         "requires_access": true
       }
@@ -127,7 +116,6 @@
       "sha256": "a7b17660c408adf235c318328010ecded0ee24181b97b806c1e45b42efc5ff4b",
       "public_source": {
         "repo_id": "facebook/dinov3-vit7b16-pretrain-lvd1689m",
-        "revision": "b80367753773648a6793235ab9c65cdbb029506f",
         "filename": "model-00002-of-00006.safetensors",
         "requires_access": true
       }
@@ -138,7 +126,6 @@
       "sha256": "b5937a7a7051239798a6984d07e2d68fb1f8f93d0947c63be9ffe1bbbbe8dab7",
       "public_source": {
         "repo_id": "facebook/dinov3-vit7b16-pretrain-lvd1689m",
-        "revision": "b80367753773648a6793235ab9c65cdbb029506f",
         "filename": "model-00003-of-00006.safetensors",
         "requires_access": true
       }
@@ -149,7 +136,6 @@
       "sha256": "569c817cc4424410c1d49df48e053ba4206eb7a1bd2c53381b7f7dfb32c4d57e",
       "public_source": {
         "repo_id": "facebook/dinov3-vit7b16-pretrain-lvd1689m",
-        "revision": "b80367753773648a6793235ab9c65cdbb029506f",
         "filename": "model-00004-of-00006.safetensors",
         "requires_access": true
       }
@@ -160,7 +146,6 @@
       "sha256": "51ab5686ebe67cb48b738caee366d6a0bd0fb19b3f0d37dc37b8e82bf34c0e66",
       "public_source": {
         "repo_id": "facebook/dinov3-vit7b16-pretrain-lvd1689m",
-        "revision": "b80367753773648a6793235ab9c65cdbb029506f",
         "filename": "model-00005-of-00006.safetensors",
         "requires_access": true
       }
@@ -171,7 +156,6 @@
       "sha256": "d3f77e2cbd0f9a349eeaf2559213f2495e43e4229a02a33f083f48ab5539ecbb",
       "public_source": {
         "repo_id": "facebook/dinov3-vit7b16-pretrain-lvd1689m",
-        "revision": "b80367753773648a6793235ab9c65cdbb029506f",
         "filename": "model-00006-of-00006.safetensors",
         "requires_access": true
       }
@@ -182,7 +166,6 @@
       "git_blob_sha1": "f22ddc04529dcd0d08fcab788c06f09d69ed2600",
       "public_source": {
         "repo_id": "facebook/dinov3-vit7b16-pretrain-lvd1689m",
-        "revision": "b80367753773648a6793235ab9c65cdbb029506f",
         "filename": "model.safetensors.index.json",
         "requires_access": true
       }
@@ -195,7 +178,6 @@
       "sha256": "d1fea36899d00c2501b836c13ad65af56e2f9529ba622e50886d3f5c3e6c02bc",
       "public_source": {
         "repo_id": "Wan-AI/Wan2.2-TI2V-5B",
-        "revision": "921dbaf3f1674a56f47e83fb80a34bac8a8f203e",
         "filename": "config.json"
       }
     },
@@ -205,9 +187,7 @@
       "sha256": "b11853467a57016cfed02bc2342cc23492c3cf317d2b0413f14fc1aa02bb3643",
       "derived_source": {
         "repo_id": "Wan-AI/Wan2.2-TI2V-5B",
-        "revision": "921dbaf3f1674a56f47e83fb80a34bac8a8f203e",
         "filename": "Wan2.2_VAE.pth",
-        "source_sha256": "20eb789667fa5e60e7516bf509512f6cb61f01b0aa0695eadaea930c13892b36",
         "prefixes": [
           "encoder.",
           "conv1."
@@ -222,7 +202,6 @@
       "sha256": "3edd2cdd1ebc823c868be55ef917e1b3b8a398fde4d3150dae44a3bf05d9f627",
       "public_source": {
         "repo_id": "MiniMaxAI/MiniMax-H3",
-        "revision": "12253298adb81e36757eabebb81d2ba1c0cc70cc",
         "filename": "FL2VA/video_vae/config.json"
       }
     },
@@ -232,7 +211,6 @@
       "sha256": "66c68f541e6578ce613ce7a0fc985eb59097038829e49f7535e6d08e6d95ab12",
       "public_source": {
         "repo_id": "MiniMaxAI/MiniMax-H3",
-        "revision": "12253298adb81e36757eabebb81d2ba1c0cc70cc",
         "filename": "FL2VA/video_vae/source/config.json"
       }
     },
@@ -242,9 +220,7 @@
       "sha256": "4889ba1bdbc688c6ceda05528bd33d94b6d63b95b25c461556a769442f63c886",
       "derived_source": {
         "repo_id": "MiniMaxAI/MiniMax-H3",
-        "revision": "12253298adb81e36757eabebb81d2ba1c0cc70cc",
         "filename": "FL2VA/video_vae/source/model.safetensors",
-        "source_sha256": "5f0c2e161d895a9fee7645ca32d4a7e3a22b90cacfcbeba62ec999cdbbefe0d3",
         "format": "safetensors",
         "prefixes": [
           "encoder.",
@@ -260,7 +236,6 @@
       "sha256": "0d6dfb69ae95a5e2ac9836284bbb63d8b38ce67b25ba2dff380752b2a10ab948",
       "public_source": {
         "repo_id": "black-forest-labs/FLUX.2-klein-base-4B",
-        "revision": "a3b4f4849157f664bdbc776fd7453c2783562f4d",
         "filename": "vae/config.json"
       }
     },
@@ -270,9 +245,7 @@
       "sha256": "c643e08ca9a7c6bcbd4c91ebd5964a0d64f6087e80ecb1c8283c0a6407ca68cb",
       "derived_source": {
         "repo_id": "black-forest-labs/FLUX.2-klein-base-4B",
-        "revision": "a3b4f4849157f664bdbc776fd7453c2783562f4d",
         "filename": "vae/diffusion_pytorch_model.safetensors",
-        "source_sha256": "ca70d2202afe6415bdbcb8793ba8cd99fd159cfe6192381504d6c4d3036e0f04",
         "format": "safetensors",
         "prefixes": [
           "encoder.",
@@ -335,7 +308,11 @@
       "generated_map": {
         "channels": 256,
         "seed": 10042282,
-        "correction": null
+        "correction": {
+          "row": 227,
+          "column": 513,
+          "float32_bits": "3814d4b6"
+        }
       }
     },
     {

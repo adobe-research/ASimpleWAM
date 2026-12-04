@@ -11,8 +11,8 @@ Evaluate FAR policies on the recorded LIBERO and RoboTwin cases.
 
 import argparse
 from collections import defaultdict
-from hashlib import sha256
 import json
+import os
 import random
 from pathlib import Path
 
@@ -25,17 +25,17 @@ from far.policy import Policy
 from far.utils import digest, sha256_file, write_json
 
 
-def evaluate_episode(simulator, policy, case, output):
+def evaluate_episode(simulator, policy, case, output, fingerprint):
     """Reuse a completed case or save one newly completed rollout."""
     path = output / "episodes" / f"{case['case_id']}.json"
     if path.exists():
         result = json.loads(path.read_text())
-        if result["case_sha256"] != digest(case):
-            raise ValueError("A saved episode belongs to different case inputs.")
+        if result.get("fingerprint") != fingerprint or result.get("case_id") != case["case_id"]:
+            raise ValueError("A saved episode belongs to a different run or case. Use a new output directory.")
     else:
         path.parent.mkdir(parents=True, exist_ok=True)
         simulator.prepare(case, path.parent / case["case_id"])
-        result = {"case_id": case["case_id"], "case_sha256": digest(case), **simulator.run(policy, case)}
+        result = {"case_id": case["case_id"], "fingerprint": fingerprint, **simulator.run(policy, case)}
         write_json(path, result)
     return result
 
@@ -64,12 +64,9 @@ def main():
     if manifest["benchmark"] != name:
         parser.error("Case manifest and policy benchmarks differ.")
     orders = {}
-    scene_orders_sha256 = None
     if manifest.get("scene_orders_file"):
         order_path = manifest_path.parent / manifest["scene_orders_file"]
-        order_bytes = order_path.read_bytes()
-        orders = json.loads(order_bytes)
-        scene_orders_sha256 = sha256(order_bytes).hexdigest()
+        orders = json.loads(order_path.read_bytes())
     cases = [case for case in manifest["cases"]
              if (not args.task or case.get("task", case.get("task_name")) == args.task)
              and (not args.domain or case.get("domain") == args.domain)]
@@ -83,35 +80,40 @@ def main():
     policy = Policy(args.benchmark, args.backbone, args.checkpoint, args.device)
     if any(case["replan_steps"] != policy.replan_steps for case in cases):
         raise ValueError("The policy's replanning interval differs from the selected cases.")
-    run = {"benchmark": args.benchmark, "backbone": args.backbone,
-           "checkpoint_sha256": sha256_file(args.checkpoint or policy.config["checkpoint"]),
-           "config_sha256": digest(policy.config),
-           "statistics_sha256": sha256_file(policy.config["statistics"]),
-           "tasks_sha256": sha256_file(policy.config["tasks"]),
-           "case_manifest_sha256": sha256_file(manifest_path), "selected_cases_sha256": digest(cases),
+    run = {"format": "far.eval.v3", "benchmark": args.benchmark, "backbone": args.backbone,
            "full_benchmark": args.cases is None and len(cases) == len(manifest["cases"])}
-    if scene_orders_sha256 is not None:
-        run["scene_orders_sha256"] = scene_orders_sha256
+    # Case IDs define the fixed test selection; dataset contents are not versioned.
+    run["fingerprint"] = digest({
+        **run, "checkpoint": sha256_file(args.checkpoint or policy.config["checkpoint"]),
+        "config": policy.config, "statistics": sha256_file(policy.config["statistics"]),
+        "tasks": sha256_file(policy.config["tasks"]), "cases": [case["case_id"] for case in cases],
+    })
     run_path = args.output / "run.json"
     if run_path.exists():
         saved_run = json.loads(run_path.read_text())
-        if saved_run.get("scene_orders_sha256") != scene_orders_sha256:
-            raise ValueError("The output directory uses different or unverified scene order data. Use a new output directory.")
+        if saved_run.get("format") != "far.eval.v3" or "fingerprint" not in saved_run:
+            raise ValueError("Saved evaluation uses a previous result format. Use a new output directory.")
         if saved_run != run:
-            raise ValueError("The output directory belongs to a different evaluation selection or checkpoint.")
+            raise ValueError("The output directory belongs to different evaluation inputs. Use a new output directory.")
     elif any((args.output / "episodes" / f"{case['case_id']}.json").exists() for case in cases):
-        raise ValueError("Saved episodes have no run provenance. Use a new output directory.")
+        raise ValueError("Saved episodes have no run identity. Use a new output directory.")
     write_json(run_path, run)
-    simulator = load_benchmark(args.benchmark, args.simulator, args.output, orders)
+    previous_directory = Path.cwd()
+    simulator = None
     groups = defaultdict(list)
     try:
+        simulator = load_benchmark(args.benchmark, args.simulator, args.output, orders)
         for case in cases:
-            result = evaluate_episode(simulator, policy, case, args.output)
+            result = evaluate_episode(simulator, policy, case, args.output, run["fingerprint"])
             group = case.get("suite", case.get("domain"))
             groups[group].append(result["success"])
             print(f"{case['case_id']}: {'success' if result['success'] else 'failure'}", flush=True)
     finally:
-        simulator.close()
+        try:
+            if simulator is not None:
+                simulator.close()
+        finally:
+            os.chdir(previous_directory)
     summary = {group: success_summary(values) for group, values in groups.items()}
     all_results = [value for values in groups.values() for value in values]
     summary["overall"] = {**success_summary(all_results), "full_benchmark": run["full_benchmark"]}

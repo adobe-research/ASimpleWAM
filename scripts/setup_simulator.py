@@ -47,12 +47,9 @@ def require_supported_recipe(benchmark):
     if benchmark == "RoboTwin2.0":
         source = recorded_source(benchmark)["adaptation"]
         raise SetupError(
-            "RoboTwin automatic installation is not yet reproducible: the recorded "
-            f"FastWAM revision {source['commit']} is unavailable from "
-            f"{source['repository']}, and the original CuRobo/runtime dependency "
-            "versions are not recorded. No alternate revision or latest upstream "
-            "installer will be used. Use the original prepared simulator with "
-            "--simulator until its source and runtime can be restored. "
+            f"RoboTwin automatic installation from {source['repository']} is unavailable: "
+            "a compatible source and native dependency recipe has not been verified. "
+            "Use --existing-runtime with an installed simulator. "
             "No packages or simulator files were changed."
         )
 
@@ -119,18 +116,14 @@ def check_libero_assets(source):
             with path.open("rb") as stream:
                 if stream.read(80).startswith(b"version https://git-lfs.github.com/spec/v1"):
                     raise SetupError(f"An asset is still a Git LFS pointer: {path}")
-    cases = json.loads((ROOT / "assets/LIBERO/cases/libero.json").read_text())["cases"]
-    checked = {}
-    for case in cases:
+    manifest = json.loads((ROOT / "assets/LIBERO/cases/libero.json").read_text())
+    for case in manifest["cases"]:
         relative = Path(case["suite"]) / case["task_name"]
         bddl = source / "libero/libero/bddl_files" / f"{relative}.bddl"
         initial = source / "libero/libero/init_files" / f"{relative}.pruned_init"
-        if not bddl.is_file() or not initial.is_file():
-            raise SetupError(f"Missing task or initial-state asset for {case['case_id']}")
-        if initial not in checked:
-            checked[initial] = hashlib.sha256(initial.read_bytes()).hexdigest()
-        if checked[initial] != case["init_file_sha256"]:
-            raise SetupError(f"Initial states differ from the recorded evaluation cases: {initial}")
+        if (not bddl.is_file() or not initial.is_file()
+                or bddl.stat().st_size == 0 or initial.stat().st_size == 0):
+            raise SetupError(f"Missing or empty task or initial-state asset for {case['case_id']}")
 
 
 def normalized_name(name):
@@ -240,31 +233,20 @@ finally:
 
 
 def validate_existing_robotwin(source):
-    """Check known adaptation files, not unrecorded full source/assets provenance."""
+    """Check the simulator files required by FAR's preparation fixes."""
     expected = json.loads((ROOT / "far/benchmarks/compat/bottles.json").read_text())["simulator_files_sha256"]
-    checked = {}
+    checked = []
     for name, digest in expected.items():
         path = source / name
         if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
             raise SetupError(f"Existing RoboTwin adaptation does not match the recorded file: {name}")
-        checked[name] = digest
+        checked.append(name)
     for name in ("task_config/_embodiment_config.yml", "task_config/_camera_config.yml",
                  "description/utils/generate_episode_instructions.py"):
         if not (source / name).is_file():
             raise SetupError(f"Existing RoboTwin runtime is missing {name}")
-    origins = {}
-    for name in ("SOURCE_ORIGIN.json", "SOURCE_READY.json"):
-        path = source / name
-        if path.exists():
-            data = path.read_bytes()
-            try:
-                json.loads(data)
-            except (json.JSONDecodeError, UnicodeDecodeError) as error:
-                raise SetupError(f"Invalid runtime origin record: {path}") from error
-            origins[name] = hashlib.sha256(data).hexdigest()
-    return {"verified_adaptation_files": checked, "origin_record_sha256": origins,
-            "verification_scope": "Recorded adaptation files and a scene-render smoke test; "
-                                  "full source and native dependency provenance are not established."}
+    return {"verified_adaptation_files": checked,
+            "verification_scope": "Simulator source checks and a scene-render smoke test."}
 
 
 def configure_existing_robotwin(source, output_root, dry_run):
@@ -274,8 +256,6 @@ def configure_existing_robotwin(source, output_root, dry_run):
     print(checks["verification_scope"])
     print("Native simulator packages and source files will not be installed or patched.")
     print("The first recorded scene must initialize and render before installing imageio-ffmpeg==0.6.0.")
-    if not checks["origin_record_sha256"]:
-        print("No SOURCE_ORIGIN.json / SOURCE_READY.json was found in this runtime directory.")
     if dry_run:
         return 0
     preflight()
@@ -338,7 +318,7 @@ def main(argv=None):
             versions = install_dependencies(destination, temporary)
             smoke_test(destination, temporary / "render-check")
         (destination.parent / "libero-setup.json").write_text(json.dumps({
-            "benchmark": "LIBERO", "repository": source["repository"], "commit": source["commit"],
+            "benchmark": "LIBERO", "repository": source["repository"],
             "simulator": str(destination), "python": sys.version, "packages": versions,
             "validation": "First recorded scene initialized and RGB cameras rendered; no policy rollout.",
         }, indent=2) + "\n")

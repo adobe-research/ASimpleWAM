@@ -40,7 +40,5 @@
     }
   },
   "gripper": "0=closed,1=open",
-  "normalization": "z-score",
-  "scope": "All 273465 frames of the 1693 original training demonstrations.",
-  "source_revision": "6ce6aaaaabdbe590b1eef5cd29c0d33f14a08551"
+  "normalization": "z-score"
 }

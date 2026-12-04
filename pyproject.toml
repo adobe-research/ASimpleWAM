@@ -31,6 +31,8 @@ dependencies = [
 [project.optional-dependencies]
 libero = ["mujoco==3.3.2", "robosuite==1.4.0"]
 video = ["imageio-ffmpeg==0.6.0"]
+train = ["h5py>=3.12"]
+test = ["pytest>=8", "h5py>=3.12"]
 
 [tool.setuptools.packages.find]
 include = ["far*"]

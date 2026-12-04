@@ -136,7 +136,7 @@ class FrozenEncoder(nn.Module):
         if not path.is_dir():
             raise FileNotFoundError(
                 f"Frozen encoder not installed: {path}. "
-                f"Run: python download_assets.py --backbone {config['backbone']}"
+                f"Run: python scripts/download_assets.py --backbone {config['backbone']}"
             )
         channels = TAP_CHANNELS[name]
         self.canonicalizer = Canonicalizer(channels, config["maps_directory"])

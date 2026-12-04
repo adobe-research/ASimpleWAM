@@ -44,7 +44,7 @@ def autocast(device):
 
 class Policy:
     def __init__(self, benchmark, backbone, checkpoint=None, device="cuda", root=None):
-        self.config = load_config(benchmark, backbone, root=root or ROOT)
+        self.config = load_config(benchmark, backbone, root=root or ROOT, checkpoint=checkpoint)
         self.device = torch.device(device)
         self.benchmark = benchmark
         self.tasks = json.loads(Path(self.config["tasks"]).read_text())

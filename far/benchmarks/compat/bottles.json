@@ -1,7 +1,4 @@
 {
-  "guarded_ast_sha256": "8564849c11a7a6b1c9473b3487dc1208a7900579be4292d490a2be08f651978a",
-  "predecessor_registration_sha256": "725871b262e87b7291d89901b305bd3e7ead77cffc63b1a2eaef0ff3438c37c2",
-  "scope": "Preparation-only handling from the predecessor native evaluator, ported under the new autonomous research authorization. Fixed seeds, population, expert replay and same-seed reset are retained; policy dynamics and success conditions are unchanged.",
   "simulator_files_sha256": {
     "envs/_base_task.py": "a4fa65537d2ba34206b89980b031e0bdc543561e01b0b1a0ae735617d577d2e7",
     "envs/put_bottles_dustbin.py": "1c03a4b227daa7d285fa366944f1f75773e32dc6a7b73ab693217a13fcd42795",

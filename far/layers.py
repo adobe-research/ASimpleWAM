@@ -25,6 +25,7 @@ import math
 import torch
 from torch import nn
 from torch.nn import functional as F
+from torch.utils.checkpoint import checkpoint
 
 
 class MLP(nn.Module):
@@ -153,8 +154,12 @@ class Transformer(nn.Module):
         super().__init__()
         self.norm = nn.LayerNorm(dim)
         self.layers = nn.ModuleList(Block(dim, heads, head_dim, hidden, dropout) for _ in range(depth))
+        self.gradient_checkpointing = False
 
     def forward(self, x, condition, mask, positions, rope):
         for block in self.layers:
-            x = block(x, condition, mask, positions, rope)
+            if self.training and self.gradient_checkpointing:
+                x = checkpoint(block, x, condition, mask, positions, rope, use_reentrant=False)
+            else:
+                x = block(x, condition, mask, positions, rope)
         return self.norm(x)

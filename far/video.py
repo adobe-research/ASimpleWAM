@@ -30,6 +30,8 @@ def resolve_ffmpeg():
                 "Video inference requires FFmpeg. Install ffmpeg or run "
                 "`python -m pip install imageio-ffmpeg`."
             ) from error
+    # RoboTwin changes cwd after this probe, including when PATH entries are relative.
+    executable = os.path.abspath(shutil.which(executable) or executable)
     try:
         probe = subprocess.run(
             [executable, "-hide_banner", "-encoders"],

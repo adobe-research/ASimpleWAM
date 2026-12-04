@@ -15,11 +15,7 @@ import functools
 import importlib
 from pathlib import Path
 
-from ...utils import digest, sha256_file, write_json
-from . import utc
-
-
-def guarded_function(original, source, record_failure):
+def guarded_function(original, source, failed_plan):
     tree = ast.parse(source.read_text(), filename=str(source))
     cls = next(node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == "put_bottles_dustbin")
     function = copy.deepcopy(next(
@@ -39,7 +35,7 @@ def guarded_function(original, source, record_failure):
                 variable = node.targets[0].id
                 sites.append(variable)
                 guard = ast.parse(
-                    f"if _registered_failed_expert_exit(self, {variable}, {variable!r}):\n    break"
+                    f"if _failed_expert_exit(self, {variable}):\n    break"
                 ).body[0]
                 ast.copy_location(guard, node)
                 return [node, guard]
@@ -50,13 +46,13 @@ def guarded_function(original, source, record_failure):
         raise ValueError("The native task no longer has the two registered unsafe action accesses.")
     module = ast.fix_missing_locations(ast.Module(body=[function], type_ignores=[]))
     namespace = dict(original.__globals__)
-    namespace["_registered_failed_expert_exit"] = record_failure
+    namespace["_failed_expert_exit"] = failed_plan
     exec(compile(module, str(source) + " [registered expert initialization guard]", "exec"), namespace)
     guarded = functools.wraps(original)(namespace["play_once"])
-    return guarded, ast.dump(module, include_attributes=False)
+    return guarded
 
 
-def install(RobotwinAdapter, root, registration, registration_sha256):
+def install(RobotwinAdapter, root):
     original_prepare = RobotwinAdapter.prepare
     source = root / "envs/put_bottles_dustbin.py"
 
@@ -69,9 +65,7 @@ def install(RobotwinAdapter, root, registration, registration_sha256):
         original_play = cls.play_once
         if Path(original_play.__code__.co_filename).resolve() != source.resolve():
             raise ValueError("Another runtime modification already replaced the native expert method.")
-        events = []
-
-        def record_failure(env, action, site):
+        def failed_plan(env, action):
             if env.plan_success:
                 return False
             if not (
@@ -81,36 +75,13 @@ def install(RobotwinAdapter, root, registration, registration_sha256):
                 return False
             if not env.need_plan:
                 raise ValueError("The failed-plan exit must apply only to the native expert replay.")
-            events.append({
-                "at": utc(), "case_id": case["case_id"], "case_sha256": digest(case),
-                "seed": case["seed"], "site": site, "plan_success": False,
-                "native_action_sentinel": [None, []],
-                "handling": "Exit the native bottle loop and execute its unchanged final information bookkeeping.",
-                "phase": "expert_replay_before_native_scene_reset",
-            })
-            write_json(Path(directory) / "expert_initialization_recovery.json", {
-                "registration_sha256": registration_sha256, "events": events,
-                "policy_actions": 0, "seed_changed": False, "fabricated_actions": 0,
-            })
             return True
 
-        guarded, representation = guarded_function(original_play, source, record_failure)
-        cls.play_once = guarded
+        cls.play_once = guarded_function(original_play, source, failed_plan)
         try:
-            receipt = original_prepare(adapter, case, directory)
+            return original_prepare(adapter, case, directory)
         finally:
             cls.play_once = original_play
-        receipt["expert_initialization_recovery"] = {
-            "registration_sha256": registration_sha256, "events": events,
-            "guarded_expert_ast_sha256": digest(representation),
-            "native_source_sha256": sha256_file(source),
-            "method_restored_before_policy": cls.play_once is original_play,
-            "source_files_modified": False, "expert_control_flow_guarded": True,
-            "policy_actions": 0, "fabricated_actions": 0, "seed_changed": False,
-            "scene_reset": "The unchanged native adapter reset the same fixed seed before returning this receipt.",
-        }
-        write_json(Path(directory) / "initialization.json", receipt)
-        return receipt
 
     RobotwinAdapter.prepare = prepare
     return original_prepare

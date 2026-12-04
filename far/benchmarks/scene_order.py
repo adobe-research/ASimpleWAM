@@ -10,7 +10,6 @@ Restore and validate recorded object ordering for RoboTwin scenes.
 
 
 import glob
-import hashlib
 import os
 from pathlib import Path
 import re
@@ -53,9 +52,6 @@ class SceneOrder:
         selected = int(rng.choice(len(ids)))
         self.events.append({
             "model": model, "candidate_ids": ids, "choice_index": selected, "selected_model_id": ids[selected],
-            "rng_state_sha256": hashlib.sha256(
-                state[1].tobytes() + repr((state[0], *state[2:])).encode()
-            ).hexdigest(),
         })
         return [found[name] for name in names]
 
@@ -73,9 +69,9 @@ class SceneOrder:
         expected = self.scene["model_choices"]
         if actual != self.scene["selected_attributes"] or not expected or not self.events:
             raise ValueError("RoboTwin scene differs from its independent pre-policy observation.")
-        # RNG hashes are provenance only; compare the actual object choices.
+        # Ignore legacy metadata and compare the actual object choices.
         def choices(event):
-            return {key: value for key, value in event.items() if key != "rng_state_sha256"}
+            return {key: event[key] for key in ("model", "candidate_ids", "choice_index", "selected_model_id")}
         if len(self.events) % len(expected) or any(
             choices(event) != choices(expected[i % len(expected)]) for i, event in enumerate(self.events)
         ):

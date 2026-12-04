@@ -5,7 +5,6 @@
     "sha256": "7b0cb72a574097b04d8f954db6cc3150f826c741cc79f94c2e2b293994b80165",
     "public_source": {
       "repo_id": "haodongli/FAR",
-      "revision": "31d26cbe3370e5316ea3f6d1b484e29de49f12e2",
       "filename": "LIBERO/DINOv3-7B.pt"
     }
   },
@@ -15,7 +14,6 @@
     "sha256": "8ec2c16f231bc03e08ef7e51655f0adacf865a49cdb63c5cfe8527ca2124d12b",
     "public_source": {
       "repo_id": "haodongli/FAR",
-      "revision": "31d26cbe3370e5316ea3f6d1b484e29de49f12e2",
       "filename": "LIBERO/DINOv3-H.pt"
     }
   },
@@ -25,7 +23,6 @@
     "sha256": "993c56e471c27abaa2bbf95151fc1aec21dc547ddc4c74297e0d0ba2784fb829",
     "public_source": {
       "repo_id": "haodongli/FAR",
-      "revision": "31d26cbe3370e5316ea3f6d1b484e29de49f12e2",
       "filename": "LIBERO/FLUX2Klein.pt"
     }
   },
@@ -35,7 +32,6 @@
     "sha256": "82fed5a675630b7acc38d4024488d353d3f7747b8355319dc20978adcfcb55ee",
     "public_source": {
       "repo_id": "haodongli/FAR",
-      "revision": "31d26cbe3370e5316ea3f6d1b484e29de49f12e2",
       "filename": "LIBERO/I-JEPA-H.pt"
     }
   },
@@ -45,7 +41,6 @@
     "sha256": "797226ae80cff0fcd1b27439c0095a2d7941aa5e35278d529c131ff831a253f1",
     "public_source": {
       "repo_id": "haodongli/FAR",
-      "revision": "31d26cbe3370e5316ea3f6d1b484e29de49f12e2",
       "filename": "LIBERO/MiniMaxH3FL2VA.pt"
     }
   },
@@ -55,7 +50,6 @@
     "sha256": "c2828c33a93ac19957eaedc7a0547c3e77a6acf3a5a355e29db54294e18e6b39",
     "public_source": {
       "repo_id": "haodongli/FAR",
-      "revision": "31d26cbe3370e5316ea3f6d1b484e29de49f12e2",
       "filename": "LIBERO/V-JEPA2-H.pt"
     }
   },
@@ -65,7 +59,6 @@
     "sha256": "5add0a41a362084b74533f4361da866cd476829ead214597ed09cd3fc2f2efe1",
     "public_source": {
       "repo_id": "haodongli/FAR",
-      "revision": "31d26cbe3370e5316ea3f6d1b484e29de49f12e2",
       "filename": "LIBERO/Wan2.2I2V.pt"
     }
   },
@@ -75,7 +68,6 @@
     "sha256": "d87e0a792b0f4ae509c4a0379ca4a57d6f2dc44591653cb60eaaae35c7f8f626",
     "public_source": {
       "repo_id": "haodongli/FAR",
-      "revision": "31d26cbe3370e5316ea3f6d1b484e29de49f12e2",
       "filename": "RoboTwin2.0/DINOv3-7B.pt"
     }
   },
@@ -85,7 +77,6 @@
     "sha256": "8b40404d13aa35bbd5c2daba22fc8523ff20f661ec089607e7602b1003685107",
     "public_source": {
       "repo_id": "haodongli/FAR",
-      "revision": "31d26cbe3370e5316ea3f6d1b484e29de49f12e2",
       "filename": "RoboTwin2.0/DINOv3-H.pt"
     }
   },
@@ -95,7 +86,6 @@
     "sha256": "cb0184b4c9117454c014a2ab8df3f31d7f9ed60eb4d65917914b6ef1e943afda",
     "public_source": {
       "repo_id": "haodongli/FAR",
-      "revision": "31d26cbe3370e5316ea3f6d1b484e29de49f12e2",
       "filename": "RoboTwin2.0/FLUX2Klein.pt"
     }
   },
@@ -105,7 +95,6 @@
     "sha256": "bade2c81ad26d253cde6916a542c008a9b078fcf887ad1948285102b73fa7d3c",
     "public_source": {
       "repo_id": "haodongli/FAR",
-      "revision": "31d26cbe3370e5316ea3f6d1b484e29de49f12e2",
       "filename": "RoboTwin2.0/I-JEPA-H.pt"
     }
   },
@@ -115,7 +104,6 @@
     "sha256": "da537115b25a67f075d8a40d5abbcc43c09aa5c8422cac78604008517e128b34",
     "public_source": {
       "repo_id": "haodongli/FAR",
-      "revision": "31d26cbe3370e5316ea3f6d1b484e29de49f12e2",
       "filename": "RoboTwin2.0/MiniMaxH3FL2VA.pt"
     }
   },
@@ -125,7 +113,6 @@
     "sha256": "8f65246a846d662376f3f053699bbd64fdd83e1930a2e362f87c54c1b4458c31",
     "public_source": {
       "repo_id": "haodongli/FAR",
-      "revision": "31d26cbe3370e5316ea3f6d1b484e29de49f12e2",
       "filename": "RoboTwin2.0/V-JEPA2-H.pt"
     }
   },
@@ -135,7 +122,6 @@
     "sha256": "998fd9119184258f96ca23802e61141633613761c020449be178e6d3275da161",
     "public_source": {
       "repo_id": "haodongli/FAR",
-      "revision": "31d26cbe3370e5316ea3f6d1b484e29de49f12e2",
       "filename": "RoboTwin2.0/Wan2.2I2V.pt"
     }
   }

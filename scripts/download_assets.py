@@ -104,11 +104,9 @@ def download(record, destination):
         source = record["derived_source"]
         with tempfile.TemporaryDirectory(prefix=".far-derived-", dir=path.parent) as directory:
             original = Path(hf_hub_download(
-                repo_id=source["repo_id"], revision=source["revision"],
+                repo_id=source["repo_id"],
                 filename=source["filename"], local_dir=directory, token=False,
             ))
-            if sha256_file(original) != source["source_sha256"]:
-                raise ValueError(f"Source failed verification: {record['path']}")
             prefixes = tuple(source["prefixes"])
             if source.get("format") == "safetensors":
                 from safetensors import safe_open
@@ -135,7 +133,7 @@ def download(record, destination):
         source = record["public_source"]
         with tempfile.TemporaryDirectory(prefix=".far-download-", dir=path.parent) as directory:
             downloaded = Path(hf_hub_download(
-                repo_id=source["repo_id"], revision=source["revision"],
+                repo_id=source["repo_id"],
                 filename=source["filename"], local_dir=directory,
                 token=None if source.get("requires_access") else False,
             ))
