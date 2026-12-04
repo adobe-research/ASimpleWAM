@@ -147,7 +147,7 @@ python infer.py --benchmark RoboTwin2.0 --backbone DINOv3-H \
 
 ## Training
 
-**Training code will be released.** We have limited resources now, so it may take longer. Thanks for your interest and please stay tuned!
+**Training code will be released. Thanks for your interest and please stay tuned!**
 
 ## BibTeX
 
