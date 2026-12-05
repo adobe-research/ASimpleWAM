@@ -4,18 +4,21 @@
 # Use is limited to noncommercial research purposes.
 # See the LICENSE file at the project root for the complete license terms and disclaimer.
 #
-# Exclude local environments, model weights, and generated outputs from version control.
+# Exclude local environments, model weights, and generated outputs across projects.
 
+# Python and local development files in any project directory.
 __pycache__/
 *.pyc
 .pytest_cache/
-/tests/
+tests/
 *.egg-info/
 .venv/
 .DS_Store
+
+# Downloaded assets and generated outputs, including those under FAR/ and L1FT/.
 ckpts/
-assets/encoders/
-assets/fixed_maps/
+**/assets/encoders/
+**/assets/fixed_maps/
 data/
 outputs/
 results/
