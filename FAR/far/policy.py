@@ -21,6 +21,7 @@ from .config import ROOT, load_config
 from .encoders import FrozenEncoder
 from .model import FAR
 from .preprocessing import observation_images
+from .resources import read_tasks
 
 
 def read_statistics(path):
@@ -47,7 +48,7 @@ class Policy:
         self.config = load_config(benchmark, backbone, root=root or ROOT, checkpoint=checkpoint)
         self.device = torch.device(device)
         self.benchmark = benchmark
-        self.tasks = json.loads(Path(self.config["tasks"]).read_text())
+        self.tasks = read_tasks(self.config["cases"])
         self.mean, self.std = read_statistics(self.config["statistics"])
         self.replan_steps = self.config["replan_steps"]
         if not 1 <= self.replan_steps <= self.config["model"]["horizon"]:

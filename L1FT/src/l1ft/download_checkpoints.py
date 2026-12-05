@@ -8,10 +8,15 @@ See the LICENSE file at the project root for the complete license terms and disc
 Download the six release model and fixed-noise pairs.
 """
 
+import argparse
+
 from .config import BENCHMARKS, MODELS, ROOT, Settings
 
 
-def main():
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Download the six released model and fixed-noise pairs to ckpts/.")
+    parser.parse_args(argv)
+
     from huggingface_hub import snapshot_download
 
     directory = ROOT / "ckpts"

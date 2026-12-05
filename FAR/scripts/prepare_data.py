@@ -24,6 +24,7 @@ import torch
 
 from far.config import BENCHMARKS, ROOT
 from far.preprocessing import preprocess
+from far.resources import read_cases, read_tasks
 
 
 def extract_hdf5(archive, destination, source):
@@ -73,7 +74,8 @@ def download_demonstrations(benchmark, directory):
 
     directory = Path(directory)
     source = json.loads((ROOT / "assets/datasets.json").read_text())[benchmark]
-    tasks = json.loads((ROOT / "assets" / benchmark / "tasks.json").read_text())
+    manifest, case_path, _ = read_cases(benchmark)
+    tasks = read_tasks(case_path)
     archives = [f"dataset/{task}/{name}" for task in tasks for name in source.get("archives", [])]
     print(f"Downloading {benchmark} demonstrations (~{source['download_bytes'] / 1e9:.0f} GB) "
           f"to {directory}", flush=True)
@@ -82,7 +84,7 @@ def download_demonstrations(benchmark, directory):
         allow_patterns=archives or source["allow_patterns"], local_dir=directory / "downloads", token=False,
     ))
     if not archives:
-        cases = json.loads((ROOT / "assets/LIBERO/cases/libero.json").read_text())["cases"]
+        cases = manifest["cases"]
         expected = {case["task_name"] for case in cases}
         files = list(downloaded.rglob("*.hdf5"))
         if len(files) != len(expected) or {path.stem.removesuffix("_demo") for path in files} != expected:
@@ -149,9 +151,10 @@ def prepare_dataset(data, output, benchmark, upright=False):
     data, output = Path(data), Path(output)
     if (output / "episodes.json").exists():
         raise FileExistsError("The output already contains a prepared dataset.")
-    task_ids = json.loads((ROOT / "assets" / benchmark / "tasks.json").read_text())
+    manifest, case_path, _ = read_cases(benchmark)
+    task_ids = read_tasks(case_path)
     if benchmark == "LIBERO":
-        cases = json.loads((ROOT / "assets/LIBERO/cases/libero.json").read_text())["cases"]
+        cases = manifest["cases"]
         task_ids = {case["task_name"]: task_ids[case["instruction"]] for case in cases}
     files = sorted(set(data.rglob("*.hdf5")) | set(data.rglob("*.h5")))
     if not files:

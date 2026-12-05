@@ -1,5 +1,9 @@
-recursive-include configs *.json *.yaml
+include configs/accelerate.yaml
+# The sdist command stages shared files here from the repository root.
+recursive-include configs/stats *.json
+recursive-include configs/training *.json
 recursive-include assets/LIBERO/cases *.json.gz
 recursive-include assets/RoboTwin2.0/cases *.json.gz
+recursive-include assets/RoboTwin2.0/compat *.py *.json
 recursive-include scripts *.sh
 include third_party/*/LICENSE*

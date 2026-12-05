@@ -8,7 +8,6 @@ See the LICENSE file at the project root for the complete license terms and disc
 Run a single recorded evaluation case without changing its rollout protocol.
 """
 
-import json
 import os
 from pathlib import Path
 import random
@@ -19,44 +18,37 @@ import torch
 from far.benchmarks import load_benchmark
 from far.config import ROOT
 from far.policy import Policy
+from far.resources import read_cases
 from far.utils import write_json
 from far.video import EpisodeVideo, resolve_ffmpeg
 
 
 def select_case(benchmark, task, episode=0, domain=None, root=ROOT):
-    """Resolve a model task ID/name to one unchanged benchmark case."""
+    """Select a case using L1FT's task names and zero-based case-order indices."""
     if episode < 0:
         raise ValueError("--episode must be nonnegative.")
     if benchmark not in ("LIBERO", "RoboTwin2.0"):
         raise ValueError(f"Unknown benchmark: {benchmark}")
     if domain is not None and (benchmark != "RoboTwin2.0" or domain not in ("clean", "random")):
         raise ValueError("--domain must be clean or random and requires RoboTwin2.0.")
-    root = Path(root).resolve()
-    tasks = json.loads((root / "assets" / benchmark / "tasks.json").read_text())
+    manifest, path, orders = read_cases(benchmark, root=root)
+    cases = manifest["cases"]
+    if benchmark == "RoboTwin2.0":
+        cases = [case for case in cases if case["domain"] == (domain or "clean")]
+    key = "task_name" if benchmark == "LIBERO" else "task"
+    names = list(dict.fromkeys(case[key] for case in cases))
     task = str(task)
     if task.isdecimal():
-        names = [name for name, index in tasks.items() if index == int(task)]
-        if len(names) != 1:
-            raise ValueError(f"Unknown or ambiguous {benchmark} task ID: {task}")
-        task = names[0]
-    name = "libero" if benchmark == "LIBERO" else "robotwin"
-    path = root / "assets" / benchmark / "cases" / f"{name}.json"
-    manifest = json.loads(path.read_text())
-    if manifest["benchmark"] != name:
-        raise ValueError("Case manifest and policy benchmarks differ.")
-    selected_domain = (domain or "clean") if benchmark == "RoboTwin2.0" else None
-    cases = [case for case in manifest["cases"]
-             if (case["instruction"] == task or case["task_name"] == task
-                 if benchmark == "LIBERO" else case["task"] == task)
-             and (selected_domain is None or case["domain"] == selected_domain)]
-    if not cases:
-        raise ValueError(f"No recorded {benchmark} cases match task {task!r} and domain {selected_domain!r}.")
-    if episode >= len(cases):
-        raise ValueError(f"--episode {episode} is out of range; this task/domain has {len(cases)} cases (0–{len(cases) - 1}).")
-    orders = {}
-    if manifest.get("scene_orders_file"):
-        orders = json.loads((path.parent / manifest["scene_orders_file"]).read_text())
-    return cases[episode], path, orders
+        index = int(task)
+        if index >= len(names):
+            raise ValueError(f"--task must be a name or an index from 0 to {len(names) - 1}.")
+        task = names[index]
+    selected = [case for case in cases if case[key] == task]
+    if not selected:
+        raise ValueError(f"No recorded {benchmark} task matches {task!r}.")
+    if episode >= len(selected):
+        raise ValueError(f"--episode must be between 0 and {len(selected) - 1} for this task.")
+    return selected[episode], path, orders
 
 
 def run_case(args):

@@ -6,6 +6,7 @@ See the LICENSE file at the project root for the complete license terms.
 """
 
 import argparse
+import gzip
 import hashlib
 from importlib import metadata
 import json
@@ -39,7 +40,7 @@ def git_output(directory, *arguments):
 
 
 def recorded_source(benchmark):
-    sources = json.loads((ROOT / "configs/benchmarks.json").read_text())
+    sources = json.loads((ROOT.parent / "configs/benchmarks.json").read_text())
     return sources[benchmark]
 
 
@@ -62,7 +63,7 @@ def preflight():
             "use --dry-run to inspect the commands on another platform."
         )
     if not shutil.which("git"):
-        raise SetupError("Git is required to obtain the pinned simulator source.")
+        raise SetupError("Git is required to obtain the simulator source.")
     try:
         pip_version = tuple(int(part) for part in metadata.version("pip").split(".")[:2])
     except (metadata.PackageNotFoundError, ValueError):
@@ -72,7 +73,7 @@ def preflight():
     run([sys.executable, "-m", "pip", "check"])
 
 
-def checkout_source(repository, revision, destination):
+def checkout_source(repository, destination):
     """Fetch a new checkout, or verify an existing one without resetting it."""
     destination = Path(destination).resolve()
     if destination.exists():
@@ -81,12 +82,7 @@ def checkout_source(repository, revision, destination):
         top = Path(git_output(destination, "rev-parse", "--show-toplevel")).resolve()
         if top != destination:
             raise SetupError(f"The simulator path is not a repository root: {destination}")
-        head = git_output(destination, "rev-parse", "HEAD")
-        if head != revision:
-            raise SetupError(
-                f"Existing checkout is at {head}, expected {revision}. "
-                "It was left unchanged; choose a new --root."
-            )
+        git_output(destination, "rev-parse", "--verify", "HEAD")
         if git_output(destination, "status", "--porcelain", "--untracked-files=no"):
             raise SetupError("The simulator has tracked edits; it was left unchanged.")
         return destination
@@ -96,16 +92,16 @@ def checkout_source(repository, revision, destination):
     with tempfile.TemporaryDirectory(prefix=".far-source-", dir=destination.parent) as temporary:
         staged = Path(temporary) / "source"
         run(["git", "init", "--quiet", staged])
-        run(["git", "-C", staged, "fetch", "--depth", "1", repository, revision])
+        run(["git", "-C", staged, "fetch", "--depth", "1", repository, "HEAD"])
         run(["git", "-C", staged, "checkout", "--quiet", "--detach", "FETCH_HEAD"])
-        if git_output(staged, "rev-parse", "HEAD") != revision:
-            raise SetupError("The fetched simulator revision differs from the recorded revision.")
+        if git_output(staged, "rev-parse", "HEAD") != git_output(staged, "rev-parse", "FETCH_HEAD"):
+            raise SetupError("The simulator checkout differs from the fetched revision.")
         staged.rename(destination)
     return destination
 
 
 def check_libero_assets(source):
-    # These runtime assets are already tracked in the pinned LIBERO repository.
+    # These runtime assets are already tracked in the LIBERO repository.
     # Training demonstration datasets are not needed for simulator inference.
     for name in ("bddl_files", "init_files", "assets"):
         directory = source / "libero/libero" / name
@@ -116,7 +112,8 @@ def check_libero_assets(source):
             with path.open("rb") as stream:
                 if stream.read(80).startswith(b"version https://git-lfs.github.com/spec/v1"):
                     raise SetupError(f"An asset is still a Git LFS pointer: {path}")
-    manifest = json.loads((ROOT / "assets/LIBERO/cases/libero.json").read_text())
+    with gzip.open(ROOT.parent / "assets/LIBERO/cases/libero_cases.json.gz", "rt") as stream:
+        manifest = json.load(stream)
     for case in manifest["cases"]:
         relative = Path(case["suite"]) / case["task_name"]
         bddl = source / "libero/libero/bddl_files" / f"{relative}.bddl"
@@ -190,7 +187,6 @@ def install_dependencies(source, work_directory, video_only=False):
 def smoke_test(source, directory, benchmark="LIBERO"):
     """Render the first recorded scene using the real adapter, without a checkpoint."""
     program = """
-import json
 import os
 from pathlib import Path
 import random
@@ -198,7 +194,7 @@ import sys
 import numpy as np
 import torch
 from far.benchmarks import load_benchmark
-from far.config import ROOT
+from far.resources import read_cases
 os.environ.setdefault("MUJOCO_GL", "egl")
 if not torch.cuda.is_available():
     raise RuntimeError("CUDA is unavailable; simulator setup requires an NVIDIA GPU runtime.")
@@ -207,13 +203,8 @@ random.seed(42)
 np.random.seed(42)
 torch.manual_seed(42)
 benchmark = sys.argv[3]
-name = "libero" if benchmark == "LIBERO" else "robotwin"
-manifest_path = ROOT / "assets" / benchmark / "cases" / f"{name}.json"
-manifest = json.loads(manifest_path.read_text())
+manifest, _, orders = read_cases(benchmark)
 case = manifest["cases"][0]
-orders = {}
-if manifest.get("scene_orders_file"):
-    orders = json.loads((manifest_path.parent / manifest["scene_orders_file"]).read_text())
 simulator = load_benchmark(benchmark, Path(sys.argv[1]), Path(sys.argv[2]), orders)
 try:
     simulator.prepare(case, Path(sys.argv[2]) / "episode")
@@ -234,7 +225,11 @@ finally:
 
 def validate_existing_robotwin(source):
     """Check the simulator files required by FAR's preparation fixes."""
-    expected = json.loads((ROOT / "far/benchmarks/compat/bottles.json").read_text())["simulator_files_sha256"]
+    relative = Path("assets/RoboTwin2.0/compat/simulator_files.json")
+    manifest = ROOT.parent / relative
+    if not manifest.is_file():
+        manifest = ROOT / relative  # Standalone source distribution.
+    expected = json.loads(manifest.read_text())["simulator_files_sha256"]
     checked = []
     for name, digest in expected.items():
         path = source / name
@@ -273,13 +268,13 @@ def configure_existing_robotwin(source, output_root, dry_run):
 
 
 def print_plan(source, destination):
-    print(f"Simulator: LIBERO at {source['commit']}")
+    print(f"Simulator: LIBERO at {source['repository']}")
     print(f"Repository and bundled scene assets: {source['repository']}")
     print(f"Destination: {destination}")
     print("Runtime: current Python 3.10 environment on Linux/NVIDIA; EGL must be available.")
     print("Existing installed package versions are constrained and never silently replaced.")
     print("No training demonstrations or model checkpoints are downloaded by this command.")
-    print("1. Fetch the exact revision, or verify an existing clean checkout.")
+    print("1. Fetch the repository's default branch HEAD, or verify an existing clean checkout.")
     print("2. Verify BDDL task files, initial states and simulator scene assets.")
     print("3. Resolve and install FAR[video], LIBERO and the following simulator dependencies:")
     for line in REQUIREMENTS.read_text().splitlines():
@@ -311,7 +306,7 @@ def main(argv=None):
         if args.dry_run:
             return 0
         preflight()
-        checkout_source(source["repository"], source["commit"], destination)
+        checkout_source(source["repository"], destination)
         check_libero_assets(destination)
         with tempfile.TemporaryDirectory(prefix=".far-setup-", dir=destination.parent) as temporary:
             temporary = Path(temporary)

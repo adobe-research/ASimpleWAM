@@ -36,8 +36,6 @@
 
 > Requires Linux, Python 3.10+, a CUDA GPU and EGL.
 
-Run all commands from `L1FT/`. Use a new output directory for each run.
-
 1. Clone the repository
 
    ```bash
@@ -54,6 +52,8 @@ Run all commands from `L1FT/`. Use a new output directory for each run.
 3. Set up simulators
 
    Follow [FastWAM's setup instructions](https://github.com/yuantianyuan01/FastWAM#inference-with-released-checkpoints) in the same Python environment. Keep [L1FT's dependency versions](pyproject.toml) and evaluation settings. Install the complete simulator assets and RoboTwin `task_config/`.
+
+   L1FT and FAR use the same [bottle-task preparation fix](../assets/RoboTwin2.0/compat/README.md). Keep the recorded FastWAM RoboTwin runtime: newer official revisions also change scene generation and are not interchangeable for these fixed evaluation cases.
 
    ```bash
    # LIBERO dependencies
@@ -90,7 +90,7 @@ Run a full case, saving `video.mp4` and `result.json`.
    ```
 
 - `--model`: `fastwam`, `imagewam` or `fasterwam`.
-- `--task`: task name or index (LIBERO: 0–39; RoboTwin: 0–49).
+- `--task`: task name or zero-based index (LIBERO: 0–39; RoboTwin: 0–49).
 - `--domain random`: RoboTwin random domain.
 
 ## Evaluation
@@ -127,76 +127,33 @@ Run a full case, saving `video.mp4` and `result.json`.
 
 ## Training
 
-Fine-tune a pretrained WAM with endpoint L1 and its original image/video loss.
+Fine-tune a pretrained WAM with endpoint $L_1$ and its original image/video loss.
 
-`--init` accepts the original full `.pt` checkpoint matching `--model` and `--benchmark`:
-
-| Model | LIBERO pretrained weights | RoboTwin pretrained weights |
-| --- | --- | --- |
-| `fastwam` | [libero_uncond_2cam224.pt](https://huggingface.co/yuanty/fastwam/blob/8eaceeb24c3cc92ff2a9c9a9d266a4941b836705/libero_uncond_2cam224.pt) | [robotwin_uncond_3cam_384.pt](https://huggingface.co/yuanty/fastwam/blob/8eaceeb24c3cc92ff2a9c9a9d266a4941b836705/robotwin_uncond_3cam_384.pt) |
-| `imagewam` | [FLUX.2-4B-LIBERO/model.pt](https://huggingface.co/yuyangalin/ImageWAM-FLUX.2-4B-LIBERO/blob/5d1b7651b6a0e863fe0556ddc409213c38f6ee85/model.pt) | [FLUX.2-4B-RoboTwin/model.pt](https://huggingface.co/yuyangalin/ImageWAM-FLUX.2-4B-RoboTwin/blob/ca99fe8a80bb4d7252b733996772347ba361d4f1/model.pt) |
-| `fasterwam` | [libero/step_021700.pt](https://huggingface.co/hustvl/FasterWAM/blob/6bf9471ced6919a15ab8fded89f7772f5060c44b/libero/step_021700.pt) | [robotwin/step_029355.pt](https://huggingface.co/hustvl/FasterWAM/blob/6bf9471ced6919a15ab8fded89f7772f5060c44b/robotwin/step_029355.pt) |
-
-No checkpoint conversion or `fixed_noise.pt` is needed for these original weights.
-L1FT initializes fixed noise reproducibly from `--seed` (default: `42`) and saves it
-with every exported checkpoint. An existing L1FT `model.pt` is also accepted with
-its adjacent `fixed_noise.pt`; its saved noise is retained. Optimizer state is reset.
-Use the complete benchmark policy checkpoint containing `mot` and
-`proprio_encoder`, not a video-only backbone or a trainable-only adapter.
-
-Original ImageWAM checkpoints omit the frozen VAE and text encoder. L1FT loads
-Qwen3-4B and the original [FLUX.2 autoencoder](https://huggingface.co/black-forest-labs/FLUX.2-dev)
-automatically. The latter requires Hugging Face access approval and `hf auth login`.
-To reuse a downloaded autoencoder, place it at `assets/flux2/ae.safetensors`
-(or `assets/flux2/FLUX.2-dev/ae.safetensors`); `--assets` changes the asset root.
-
-1. Download and extract LIBERO
+1. Download and prepare training data
 
    ```bash
-   huggingface-cli download yuanty/LIBERO-fastwam --repo-type dataset \
-     --include '*.tar.gz' --local-dir data/libero
-   for archive in data/libero/*.tar.gz; do
-     tar -xzf "$archive" -C data/libero
-   done
+   bash scripts/prepare_data.sh LIBERO
+   bash scripts/prepare_data.sh RoboTwin2.0
    ```
 
-2. Download and extract RoboTwin 2.0
+- Prepares `data/libero` and `data/robotwin`, including ImageWAM's non-idle ranges.
+- ImageWAM requires [FLUX.2-dev](https://huggingface.co/black-forest-labs/FLUX.2-dev) access approval and `hf auth login`.
+
+2. Train LIBERO (1x8 GPUs)
 
    ```bash
-   huggingface-cli download yuanty/robotwin2.0-fastwam --repo-type dataset \
-     --local-dir data/robotwin
-   cat data/robotwin/robotwin2.0.tar.gz.part-* | tar -xzf - -C data/robotwin
+   bash scripts/train.sh LIBERO fastwam /path/to/pretrained/model.pt
    ```
 
-   For ImageWAM on RoboTwin only, also prepare non-idle ranges:
+3. Train RoboTwin 2.0 (8x8 GPUs)
 
    ```bash
-   python -m l1ft.prepare_data data/robotwin/robotwin2.0 \
-     --output data/robotwin/robotwin2.0/nonidle_ranges.json
+   bash scripts/train.sh RoboTwin2.0 imagewam /path/to/pretrained/model.pt
    ```
 
-3. Train LIBERO (1×8 GPUs)
-
-   ```bash
-   accelerate launch --config_file configs/accelerate.yaml -m l1ft.train \
-     --model fastwam --benchmark libero --init /path/to/pretrained/model.pt \
-     --data data/libero --sim-root "$LIBERO_ROOT" --output runs/fastwam_libero
-   ```
-
-4. Train RoboTwin 2.0 (8×8 GPUs)
-
-   Run on each node with `MACHINE_RANK=0–7` and `MASTER_ADDR` set to node 0's IP. Use shared checkpoint, data and output paths.
-
-   ```bash
-   accelerate launch --config_file configs/accelerate.yaml \
-     --num_machines 8 --num_processes 64 --machine_rank "$MACHINE_RANK" \
-     --main_process_ip "$MASTER_ADDR" --main_process_port 29500 -m l1ft.train \
-     --model imagewam --benchmark robotwin --init /path/to/pretrained/model.pt \
-     --data data/robotwin --sim-root "$ROBOTWIN_ROOT" --output runs/imagewam_robotwin
-   ```
-
-- Defaults: 1.0 epoch, AdamW, LR `1e-5`, BF16. Global batch: LIBERO 128; RoboTwin 1,024.
-- Outputs: `checkpoints/`, `evaluations/` and final `model.pt` + `fixed_noise.pt` under `--output`.
+- Use a full pretrained policy checkpoint matching the model and benchmark.
+- Run RoboTwin on each node with `MACHINE_RANK=0-7` and `MASTER_ADDR` set to node 0's IP; use shared paths.
+- Outputs: `runs/{fastwam,imagewam,fasterwam}_{libero,robotwin}/`
 
 ## BibTeX
 

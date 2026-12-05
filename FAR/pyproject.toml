@@ -39,4 +39,4 @@ include = ["far*"]
 
 [tool.setuptools.package-data]
 "far.encoders._native" = ["*.json"]
-"far.benchmarks.compat" = ["*.json"]
+"far.benchmarks.compat" = ["_shared/*.py", "_shared/*.json"]

@@ -27,10 +27,7 @@ benchmark=$1
 backbone=$2
 shift 2
 repo_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
-if [[ ! -f "$repo_root/configs/$benchmark/$backbone.json" ]]; then
-    printf 'Unknown benchmark/backbone combination: %s / %s\n' "$benchmark" "$backbone" >&2
-    exit 2
-fi
+python "$repo_root/far/config.py" --benchmark "$benchmark" --backbone "$backbone"
 
 case "$benchmark" in
     LIBERO)

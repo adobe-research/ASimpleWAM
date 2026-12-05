@@ -17,6 +17,7 @@ import numpy as np
 import yaml
 
 from .common import read_json, robotwin_observation
+from .compat import expert_preparation
 from .scene_order import RecordedModelOrder
 
 
@@ -51,7 +52,7 @@ class Environment:
         args.pop("eval_video_save_dir", None)
         self.env = getattr(importlib.import_module("envs." + case["task"]), case["task"])()
         orders = read_json(scene_orders)
-        with RecordedModelOrder(case, orders):
+        with RecordedModelOrder(case, orders), expert_preparation(case["task"], self.root):
             self.env.setup_demo(
                 now_ep_num=case["standard_episode_index"], seed=case["seed"], is_test=True, **args
             )

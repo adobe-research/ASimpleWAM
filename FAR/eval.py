@@ -20,8 +20,9 @@ import numpy as np
 import torch
 
 from far.benchmarks import load_benchmark
-from far.config import ROOT, add_policy_arguments
+from far.config import add_policy_arguments
 from far.policy import Policy
+from far.resources import read_cases
 from far.utils import digest, sha256_file, write_json
 
 
@@ -58,15 +59,7 @@ def main():
     if args.limit is not None and args.limit < 1:
         parser.error("--limit must be positive.")
     args.output, args.simulator = args.output.resolve(), args.simulator.resolve()
-    name = "libero" if args.benchmark == "LIBERO" else "robotwin"
-    manifest_path = (args.cases or ROOT / "assets" / args.benchmark / "cases" / f"{name}.json").resolve()
-    manifest = json.loads(manifest_path.read_text())
-    if manifest["benchmark"] != name:
-        parser.error("Case manifest and policy benchmarks differ.")
-    orders = {}
-    if manifest.get("scene_orders_file"):
-        order_path = manifest_path.parent / manifest["scene_orders_file"]
-        orders = json.loads(order_path.read_bytes())
+    manifest, _, orders = read_cases(args.benchmark, path=args.cases)
     cases = [case for case in manifest["cases"]
              if (not args.task or case.get("task", case.get("task_name")) == args.task)
              and (not args.domain or case.get("domain") == args.domain)]
@@ -86,7 +79,7 @@ def main():
     run["fingerprint"] = digest({
         **run, "checkpoint": sha256_file(args.checkpoint or policy.config["checkpoint"]),
         "config": policy.config, "statistics": sha256_file(policy.config["statistics"]),
-        "tasks": sha256_file(policy.config["tasks"]), "cases": [case["case_id"] for case in cases],
+        "tasks": digest(policy.tasks), "cases": [case["case_id"] for case in cases],
     })
     run_path = args.output / "run.json"
     if run_path.exists():

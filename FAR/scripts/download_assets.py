@@ -18,7 +18,7 @@ import struct
 import tempfile
 from pathlib import Path
 
-from far.config import BACKBONES, ROOT
+from far.config import BACKBONES, ROOT, load_config
 from far.utils import sha256_file
 
 
@@ -173,8 +173,8 @@ def main():
                 download(record, destination)
     if not args.list:
         for name in mapped_names:
-            config = json.loads((ROOT / "configs" / "LIBERO" / f"{name}.json").read_text())
-            install_fixed_maps(manifest["fixed_maps"], ROOT / "assets", ROOT / config["maps_directory"])
+            config = load_config("LIBERO", name)
+            install_fixed_maps(manifest["fixed_maps"], ROOT / "assets", Path(config["maps_directory"]))
 
 
 if __name__ == "__main__":

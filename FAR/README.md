@@ -34,9 +34,7 @@
 
 ## Setup
 
-> Simulator requirements: Linux, Python 3.10, NVIDIA GPU with EGL.
-
-Run all installation, inference, evaluation, and training commands below from the `FAR/` project directory. Relative paths such as `assets/`, `ckpts/`, `data/`, `outputs/`, and `results/` refer to locations inside `FAR/`.
+> Requires Linux, Python 3.10+, a CUDA GPU and EGL.
 
 1. Clone the shared repository and enter FAR
 
@@ -54,6 +52,7 @@ Run all installation, inference, evaluation, and training commands below from th
 3. Set up simulators
 
 - Install simulators and assets following [FastWAM](https://github.com/yuantianyuan01/FastWAM#inference-with-released-checkpoints), in FAR's Python environment. Retain [FAR's dependency versions](pyproject.toml) and inference/evaluation configs.
+- FAR and L1FT use the same [bottle-task preparation fix](../assets/RoboTwin2.0/compat/README.md). Keep the recorded FastWAM RoboTwin runtime: newer official revisions also change scene generation and are not interchangeable for these fixed evaluation cases.
 - Set simulator paths, then run the remaining commands from the `FAR/` project directory.
 
    ```bash
@@ -88,31 +87,8 @@ Run a full case, save `video.mp4` and `result.json`.
      --simulator "$ROBOTWIN_ROOT" --task 0 --episode 0 --domain clean --output outputs/robotwin_demo
    ```
 
-- `--task`: ID or name in `assets/{LIBERO,RoboTwin2.0}/tasks.json`.
+- `--task`: task name or zero-based index (LIBERO: 0–39; RoboTwin: 0–49).
 - `--domain random`: RoboTwin random domain.
-- Use a new output directory for each run.
-
-<details>
-<summary>Predict actions from images</summary>
-
-Saves denormalized `H × D` actions.
-
-```bash
-python infer.py --benchmark LIBERO --backbone I-JEPA-H \
-  --images assets/examples/libero/third_person.png assets/examples/libero/wrist.png \
-  --task 0 --output actions.npy
-```
-
-RoboTwin 2.0: head, left wrist, right wrist.
-
-```bash
-python infer.py --benchmark RoboTwin2.0 --backbone DINOv3-H \
-  --images assets/examples/robotwin/head.png \
-           assets/examples/robotwin/left_wrist.png \
-           assets/examples/robotwin/right_wrist.png \
-  --task 0 --output actions.npy
-```
-</details>
 
 ## Evaluation
 
@@ -144,7 +120,7 @@ python infer.py --benchmark RoboTwin2.0 --backbone DINOv3-H \
 
 - Episodes per checkpoint: LIBERO 2,000; RoboTwin 2.0 10,000.
 - Quick test: add `--limit 2` to `eval.py`.
-- Use a new output directory when changing weights, cases or the simulator.
+- Use a new output directory when changing weights, cases or the simulator. Runs created before the shared-resource move also need a new directory because resource paths are part of the run fingerprint.
 
 ## Training
 

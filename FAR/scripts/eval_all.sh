@@ -32,9 +32,8 @@ case "$benchmark" in
 esac
 
 repo_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
-for config in "$repo_root/configs/$benchmark/"*.json; do
-    backbone=${config##*/}
-    backbone=${backbone%.json}
+backbones="$(python "$repo_root/far/config.py" --list-backbones)"
+while IFS= read -r backbone; do
     python "$repo_root/eval.py" --benchmark "$benchmark" --backbone "$backbone" \
         --simulator "$simulator" --output "$output_root/$backbone"
-done
+done <<< "$backbones"

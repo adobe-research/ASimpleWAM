@@ -1,7 +1,6 @@
 {
   "LIBERO": {
-    "repository": "https://github.com/Lifelong-Robot-Learning/LIBERO",
-    "commit": "8f1084e3132a39270c3a13ebe37270a43ece2a01"
+    "repository": "https://github.com/Lifelong-Robot-Learning/LIBERO"
   },
   "RoboTwin2.0": {
     "repository": "https://github.com/RoboTwin-Platform/RoboTwin",

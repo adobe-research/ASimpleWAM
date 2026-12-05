@@ -12,12 +12,40 @@ from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-RESOURCE_ROOT = Path(__file__).resolve().parent / "_resources"
-if RESOURCE_ROOT.is_dir():
-    # Installed wheels read bundled resources and keep user artifacts in the workspace.
+_BUNDLED_RESOURCES = Path(__file__).resolve().parent / "_resources"
+_RESOURCE_FILES = (
+    "configs/stats/libero.json",
+    "configs/stats/robotwin.json",
+    "configs/training/libero.json",
+    "configs/training/robotwin.json",
+    "assets/LIBERO/cases/libero_cases.json.gz",
+    "assets/RoboTwin2.0/cases/robotwin_cases.json.gz",
+    "assets/RoboTwin2.0/cases/robotwin_full_scene_orders.json.gz",
+    "assets/RoboTwin2.0/compat/bottles.py",
+    "assets/RoboTwin2.0/compat/simulator_files.json",
+)
+
+
+def _find_resource_root():
+    # Wheels bundle resources; checkouts share the repository root. Source
+    # distributions stage the same files beside setup.py so they stand alone.
+    candidates = (_BUNDLED_RESOURCES,) if _BUNDLED_RESOURCES.is_dir() else (ROOT.parent, ROOT)
+    missing_by_root = []
+    for candidate in candidates:
+        missing = [name for name in _RESOURCE_FILES if not (candidate / name).is_file()]
+        if not missing:
+            return candidate
+        missing_by_root.append(f"{candidate}: {', '.join(missing)}")
+    raise FileNotFoundError(
+        "L1FT benchmark resources are missing. Use the complete repository or an installed "
+        "L1FT distribution. Missing files by location: " + "; ".join(missing_by_root)
+    )
+
+
+RESOURCE_ROOT = _find_resource_root()
+if RESOURCE_ROOT == _BUNDLED_RESOURCES:
+    # Keep installed-wheel checkpoints and downloads in the user's workspace.
     ROOT = Path.cwd()
-else:
-    RESOURCE_ROOT = ROOT
 MODELS = ("fastwam", "imagewam", "fasterwam")
 BENCHMARKS = ("libero", "robotwin")
 CASE_DIRS = {
@@ -61,8 +89,7 @@ class Settings:
 
     @property
     def stats(self):
-        name = "robotwin" if self.benchmark == "robotwin" else f"libero_{self.model}"
-        return RESOURCE_ROOT / "configs/stats" / f"{name}.json"
+        return RESOURCE_ROOT / "configs/stats" / f"{self.benchmark}.json"
 
     @property
     def context_length(self):

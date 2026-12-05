@@ -32,11 +32,15 @@ results/
 /L1FT/**/dist/
 /L1FT/**/checks/
 
-# L1FT assets, retaining the case directories.
-/L1FT/assets/*
-!/L1FT/assets/LIBERO/
-!/L1FT/assets/RoboTwin2.0/
-/L1FT/assets/LIBERO/*
-/L1FT/assets/RoboTwin2.0/*
-!/L1FT/assets/LIBERO/cases/
-!/L1FT/assets/RoboTwin2.0/cases/
+# Downloaded L1FT models stay local; benchmark cases live at the repository root.
+/L1FT/assets/
+
+# Shared benchmark assets, retaining recorded cases and simulator fixes.
+/assets/*
+!/assets/LIBERO/
+!/assets/RoboTwin2.0/
+/assets/LIBERO/*
+/assets/RoboTwin2.0/*
+!/assets/LIBERO/cases/
+!/assets/RoboTwin2.0/cases/
+!/assets/RoboTwin2.0/compat/
