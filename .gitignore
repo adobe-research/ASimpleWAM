@@ -23,3 +23,20 @@ data/
 outputs/
 results/
 *.partial
+
+# L1FT-specific development files and generated outputs.
+/L1FT/**/*.py[cod]
+/L1FT/**/.ruff_cache/
+/L1FT/**/runs/
+/L1FT/**/build/
+/L1FT/**/dist/
+/L1FT/**/checks/
+
+# L1FT assets, retaining the case directories.
+/L1FT/assets/*
+!/L1FT/assets/LIBERO/
+!/L1FT/assets/RoboTwin2.0/
+/L1FT/assets/LIBERO/*
+/L1FT/assets/RoboTwin2.0/*
+!/L1FT/assets/LIBERO/cases/
+!/L1FT/assets/RoboTwin2.0/cases/

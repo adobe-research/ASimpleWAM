@@ -46,7 +46,8 @@ def parse_args():
     parser.add_argument("--global-batch-size", type=int, help="Effective batch (default: LIBERO 256, RoboTwin 1024).")
     parser.add_argument("--accumulate", type=int, help="Override accumulation; otherwise derive it from the global batch.")
     parser.add_argument("--lr", type=float, help="Peak learning rate (default: LIBERO 3e-5, RoboTwin 1e-4).")
-    parser.add_argument("--horizon", type=int, help="Action chunk length (default: LIBERO 16, RoboTwin 32).")
+    parser.add_argument("--horizon", type=int,
+                        help="Action chunk length (default: initialized head's horizon; otherwise LIBERO 16, RoboTwin 32).")
     parser.add_argument("--weight-decay", type=float, default=0.01)
     parser.add_argument("--warmup-steps", type=int, default=100)
     parser.add_argument("--ema", type=float, default=0.999)
@@ -63,7 +64,9 @@ def parse_args():
     defaults = load_training_config(args.benchmark)
     args.epochs = defaults["epochs"] if args.epochs is None else args.epochs
     args.lr = defaults["lr"] if args.lr is None else args.lr
-    args.horizon = defaults["horizon"] if args.horizon is None else args.horizon
+    if args.horizon is None:
+        args.horizon = (load_config(args.benchmark, args.backbone, checkpoint=args.init)["model"]["horizon"]
+                        if args.init is not None else defaults["horizon"])
     world = int(os.environ.get("WORLD_SIZE", 1))
     if (min(args.epochs, args.batch_size, world) < 1
             or (args.accumulate is not None and args.accumulate < 1) or not 0 <= args.ema < 1):
@@ -115,7 +118,7 @@ def train(args, device, rank, world):
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
 
-    config = load_config(args.benchmark, args.backbone)
+    config = load_config(args.benchmark, args.backbone, checkpoint=args.init)
     config = {**config, "model": {**config["model"], "horizon": args.horizon}}
     if not args.skip_eval and args.horizon < config.get("replan_steps", 1):
         raise ValueError("The action horizon must cover the benchmark's evaluation replanning interval.")

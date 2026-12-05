@@ -5,32 +5,33 @@
 # Use is limited to noncommercial research purposes.
 # See the LICENSE file at the project root for the complete license terms and disclaimer.
 #
-# Launch training with the benchmark's default GPU topology.
+# Launch the selected backbone with the benchmark's default GPU topology.
 
 set -euo pipefail
 
 usage() {
-    printf 'Usage: bash %s {LIBERO|RoboTwin2.0} [train.py options]\n' "$0"
-    printf '%s\n' \
-        'LIBERO: 1 node, 8 GPUs. RoboTwin2.0: 8 nodes, 8 GPUs each.' \
-        'RoboTwin2.0: run on each node with NODE_RANK=0..7 and the same MASTER_ADDR.' \
-        'MASTER_PORT defaults to 29500. Append train.py options to override defaults.' \
-        'Run python train.py --help for all training options.'
+    printf 'Usage: bash %s {LIBERO|RoboTwin2.0} BACKBONE [train.py options]\n' "$0"
+    printf '%s\n' 'Both arguments are required. See README.md for checkpoint/backbone choices.'
 }
 
-if [[ $# -eq 0 ]]; then
+if [[ "${1:-}" == --help || "${1:-}" == -h ]]; then
+    usage
+    exit 0
+fi
+if [[ $# -lt 2 ]]; then
     usage >&2
     exit 2
 fi
-for arg in "$@"; do
-    if [[ "$arg" == "--help" || "$arg" == "-h" ]]; then
-        usage
-        exit 0
-    fi
-done
 
 benchmark=$1
-shift
+backbone=$2
+shift 2
+repo_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+if [[ ! -f "$repo_root/configs/$benchmark/$backbone.json" ]]; then
+    printf 'Unknown benchmark/backbone combination: %s / %s\n' "$benchmark" "$backbone" >&2
+    exit 2
+fi
+
 case "$benchmark" in
     LIBERO)
         dataset=libero
@@ -48,7 +49,6 @@ case "$benchmark" in
     *) usage >&2; exit 2 ;;
 esac
 
-repo_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 exec torchrun "${launch[@]}" "$repo_root/train.py" \
-    --benchmark "$benchmark" --backbone I-JEPA-H \
-    --data "$repo_root/data/$dataset" --output "$repo_root/outputs/${dataset}_ijepa" "$@"
+    --data "$repo_root/data/$dataset" --output "$repo_root/outputs/${dataset}_${backbone}" \
+    "$@" --benchmark "$benchmark" --backbone "$backbone"

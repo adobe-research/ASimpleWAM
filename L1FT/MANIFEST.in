@@ -1,0 +1,5 @@
+recursive-include configs *.json *.yaml
+recursive-include assets/LIBERO/cases *.json.gz
+recursive-include assets/RoboTwin2.0/cases *.json.gz
+recursive-include scripts *.sh
+include third_party/*/LICENSE*

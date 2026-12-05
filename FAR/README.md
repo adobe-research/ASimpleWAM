@@ -5,8 +5,6 @@
 [![GitHub](https://img.shields.io/github/stars/adobe-research/FarLift?style=default&label=GitHub%20★&logo=github)](https://github.com/adobe-research/FarLift)
 [![Model](https://img.shields.io/badge/%F0%9F%A4%97%20HF-Model-yellow)](https://huggingface.co/haodongli/FAR)
 
-This `FAR/` directory contains the implementation of **A Simple World Action Model** in the shared FarLift repository. See the [repository overview](../README.md) for both FAR and L1FT, and the shared [license](../LICENSE).
-
 <p>
       <a href="https://haodong2000.github.io/">Haodong Li</a>&nbsp;
       <a href="https://www.shaotengliu.com/">Shaoteng Liu</a>&nbsp;
@@ -28,7 +26,7 @@ This `FAR/` directory contains the implementation of **A Simple World Action Mod
 
 <p align="center">
   <a href="https://haodong2000.github.io/media/FAR.mp4">
-    <img src="assets/media/teaser-poster.jpg" alt="Watch the FAR demo video" width="100%">
+    <img src="https://haodong2000.github.io/FAR/media/teaser-poster.jpg" alt="Watch the FAR demo video" width="100%">
   </a>
   <br>
   <a href="https://haodong2000.github.io/media/FAR.mp4">▶ Watch the demo video</a>
@@ -43,7 +41,7 @@ Run all installation, inference, evaluation, and training commands below from th
 1. Clone the shared repository and enter FAR
 
    ```bash
-   git clone https://github.com/adobe-research/FAR.git FarLift
+   git clone https://github.com/adobe-research/FarLift.git
    cd FarLift/FAR
    ```
 
@@ -129,7 +127,7 @@ python infer.py --benchmark RoboTwin2.0 --backbone DINOv3-H \
 
    ```bash
    python eval.py --benchmark RoboTwin2.0 --backbone DINOv3-H \
-     --simulator "$ROBOTWIN_ROOT" --output results/robotwin2.0_dino
+     --simulator "$ROBOTWIN_ROOT" --output results/robotwin2.0_dinov3_h
    ```
 
 3. LIBERO: all seven checkpoints
@@ -165,16 +163,19 @@ Train the action model from frozen visual features and only an $L_1$ loss.
 2. Train LIBERO (1x8 GPUs)
 
    ```bash
-   bash scripts/train.sh LIBERO
+   bash scripts/train.sh LIBERO I-JEPA-H
    ```
 
-3. Train RoboTwin 2.0 (8x8 GPUs)
+- The output path would be: `outputs/libero_I-JEPA-H`.
 
-   Run on each node with `NODE_RANK=0-7` and `MASTER_ADDR` set to node 0's IP.
+3. Train RoboTwin 2.0 (8x8 GPUs).
 
    ```bash
-   bash scripts/train.sh RoboTwin2.0
+   bash scripts/train.sh RoboTwin2.0 DINOv3-H
    ```
+
+- Run on each node with `NODE_RANK=0-7` and `MASTER_ADDR` set to node 0's IP.
+- The output path would be: `outputs/robotwin_DINOv3-H`.
 
 ## BibTeX
 
