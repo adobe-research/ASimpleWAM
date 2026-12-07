@@ -2,7 +2,7 @@
 
 [![Page](https://img.shields.io/badge/Project-Page-pink?logo=googlechrome&logoColor=white)](https://haodong2000.github.io/L1FT/)
 [![Paper](https://img.shields.io/badge/arXiv-Paper-b31b1b?logo=arxiv&logoColor=white)]()
-[![GitHub](https://img.shields.io/github/stars/adobe-research/FarLift?style=default&label=GitHub%20★&logo=github)](https://github.com/adobe-research/FarLift)
+[![GitHub](https://img.shields.io/github/stars/adobe-research/ASimpleWAM?style=default&label=GitHub%20★&logo=github)](https://github.com/adobe-research/ASimpleWAM)
 [![Model](https://img.shields.io/badge/%F0%9F%A4%97%20HF-Model-yellow)](https://huggingface.co/haodongli/L1FT)
 
 <p>
@@ -39,8 +39,8 @@
 1. Clone the repository
 
    ```bash
-   git clone https://github.com/adobe-research/FarLift.git
-   cd FarLift/L1FT
+   git clone https://github.com/adobe-research/ASimpleWAM.git
+   cd ASimpleWAM/L1FT
    ```
 
 2. Install L1FT

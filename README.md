@@ -6,7 +6,7 @@ Official implementation of "A Simple World Action Model" and "You Only Denoise O
 
 [![Page](https://img.shields.io/badge/Project-Page-pink?logo=googlechrome&logoColor=white)](https://haodong2000.github.io/FAR/)
 [![Paper](https://img.shields.io/badge/arXiv-Paper-b31b1b?logo=arxiv&logoColor=white)]()
-[![GitHub](https://img.shields.io/github/stars/adobe-research/FarLift?style=default&label=GitHub%20★&logo=github)](https://github.com/adobe-research/FarLift)
+[![GitHub](https://img.shields.io/github/stars/adobe-research/ASimpleWAM?style=default&label=GitHub%20★&logo=github)](https://github.com/adobe-research/ASimpleWAM)
 [![Model](https://img.shields.io/badge/%F0%9F%A4%97%20HF-Model-yellow)](https://huggingface.co/haodongli/FAR)
 
 <p align="center">
@@ -23,7 +23,7 @@ Official implementation of "A Simple World Action Model" and "You Only Denoise O
 
 [![Page](https://img.shields.io/badge/Project-Page-pink?logo=googlechrome&logoColor=white)](https://haodong2000.github.io/L1FT/)
 [![Paper](https://img.shields.io/badge/arXiv-Paper-b31b1b?logo=arxiv&logoColor=white)]()
-[![GitHub](https://img.shields.io/github/stars/adobe-research/FarLift?style=default&label=GitHub%20★&logo=github)](https://github.com/adobe-research/FarLift)
+[![GitHub](https://img.shields.io/github/stars/adobe-research/ASimpleWAM?style=default&label=GitHub%20★&logo=github)](https://github.com/adobe-research/ASimpleWAM)
 [![Model](https://img.shields.io/badge/%F0%9F%A4%97%20HF-Model-yellow)](https://huggingface.co/haodongli/L1FT)
 
 <p align="center">
