@@ -1,7 +1,7 @@
 # A Simple World Action Model
 
 [![Page](https://img.shields.io/badge/Project-Page-pink?logo=googlechrome&logoColor=white)](https://haodong2000.github.io/FAR/)
-[![Paper](https://img.shields.io/badge/arXiv-Paper-b31b1b?logo=arxiv&logoColor=white)]()
+[![Paper](https://img.shields.io/badge/arXiv-Paper-b31b1b?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.07966)
 [![GitHub](https://img.shields.io/github/stars/adobe-research/ASimpleWAM?style=default&label=GitHub%20★&logo=github)](https://github.com/adobe-research/ASimpleWAM)
 [![Model](https://img.shields.io/badge/%F0%9F%A4%97%20HF-Model-yellow)](https://huggingface.co/haodongli/FAR)
 
