@@ -156,5 +156,10 @@ Train the action model from frozen visual features and only an $L_1$ loss.
 ## BibTeX
 
 ```bibtex
-
+@article{li2026a,
+    title={A Simple World Action Model}, 
+    author={Li, Haodong and Liu, Shaoteng and Huang, Wei and Wang, Tianyu and Ge, Chongjian and Yang, Shuai and Liu, Chenzhi and Wang, Zanyi and Chen, Xi and Qi, Xiaojuan and Chen, Yukang and Lin, Zhe and Chandraker, Manmohan},
+    journal={arXiv preprint arXiv:2612.07966},
+    year={2026}
+}
 ```
