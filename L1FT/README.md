@@ -1,9 +1,9 @@
 # You Only Denoise Once: $L_1$ Fine-Tuning for One-Step Action Prediction in World Action Models
 
 [![Page](https://img.shields.io/badge/Project-Page-pink?logo=googlechrome&logoColor=white)](https://haodong2000.github.io/L1FT/)
-[![Paper](https://img.shields.io/badge/arXiv-Paper%20(soon)-b31b1b?logo=arxiv&logoColor=white)]()
+[![Paper](https://img.shields.io/badge/arXiv-Paper-b31b1b?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.27170)
 [![GitHub](https://img.shields.io/github/stars/adobe-research/ASimpleWAM?style=default&label=GitHub%20★&logo=github)](https://github.com/adobe-research/ASimpleWAM)
-[![Model](https://img.shields.io/badge/%F0%9F%A4%97%20HF-Model%20(soon)-yellow)](https://huggingface.co/haodongli/L1FT)
+[![Model](https://img.shields.io/badge/%F0%9F%A4%97%20HF-Model-yellow)](https://huggingface.co/haodongli/L1FT)
 
 <p>
       <a href="https://haodong2000.github.io/">Haodong Li</a>&nbsp;
@@ -158,7 +158,12 @@ Fine-tune a pretrained WAM with endpoint $L_1$ and its original image/video loss
 ## BibTeX
 
 ```bibtex
-
+@article{li2026you,
+  title={You Only Denoise Once: $L_1$ Fine-Tuning for One-Step Action Prediction in World Action Models},
+  author={Li, Haodong and Liu, Shaoteng and Huang, Wei and Wang, Tianyu and Ge, Chongjian and Yang, Shuai and Liu, Chenzhi and Wang, Zanyi and Chen, Xi and Qi, Xiaojuan and others},
+  journal={arXiv preprint arXiv:2612.27170},
+  year={2026}
+}
 ```
 
 ## Acknowledgement
